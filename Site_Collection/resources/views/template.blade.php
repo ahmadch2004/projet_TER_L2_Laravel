@@ -10,31 +10,28 @@
 <header>
     <nav>
         <ul>
-            <li><a href="#">Accueil</a></li>
-            <li><a href="{{ route('login') }}" class="btn">Connexion</a></li>
-            <li><a href="{{ route('register') }}" class="btn">Inscription</a></li>
+			@guest
+				<li><a href="{{ route('register') }}" class="btn">Inscription</a></li>
+				<li><a href="{{ route('login') }}" class="btn">Connexion</a></li>
+			@else
+				
+				<p>Bienvenue, {{ auth()->user()->name }} !</p>
+				<li><a href="{{ url('/') }}">Accueil</a></li>
+				<li>
+					<a href="{{ route('logout') }}" onclick="event.preventDefault(); document.getElementById('logout-form').submit();" class="btn ">
+						Déconnexion
+					</a>
+					<form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
+						@csrf
+					</form>
+				</li>
+			@endguest
         </ul>
     </nav>
 </header>
 
 <main>
-    <section class="hero">
-        <div class="container">
-            <h1>Bienvenue sur CollectionMania</h1>
-            <p>Rassemblez, Partagez, Échangez : Votre Collection, Votre Univers </p>
-            <div class="cta-buttons">
-                <a href="{{ route('register') }}" class="btn btn-primary">Inscription</a>
-                <a href="{{ route('login') }}" class="btn btn-secondary">Connexion</a>
-            </div>
-        </div>
-    </section>
-
-    <section class="features">
-        <div class="container">
-            <h2>Rejoignez-nous aujourd'hui</h2>
-            <p>Créez votre profil, connectez-vous aux passionnés, et partagez vos collections !</p>
-        </div>
-    </section>
+    @yield('content')
 </main>
 
 <footer>

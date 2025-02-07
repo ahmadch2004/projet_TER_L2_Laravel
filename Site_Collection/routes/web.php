@@ -7,15 +7,22 @@ use App\Http\Controllers\CollectionController;
 
 
 Route::get('/', function () {
-    return view('welcome');
-});
+    if (Auth::check()) {
+        $user = Auth::user();
+		// if ($user->hasRole('manager') || $user->hasRole('caviste')) {       pour gerer les pages en fonction des roles
+		return view('index');
+    }
+	return view('welcome');
+})->name('home');
+
+Route::get('/admin', [AdminController::class, 'index'])->name('admin');
+Route::resource('admin', AdminController::class)->missing(function() { return redirect('error'); });
+
+
 
 Route::get('/dashboard', function () {
     return view('dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
-
-Route::get('/', [CollectionController::class, 'index'])->name('home');
-
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');

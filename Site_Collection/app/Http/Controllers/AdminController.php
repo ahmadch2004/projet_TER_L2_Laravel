@@ -2,7 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Support\Facades\Auth;
+use Spatie\Permission\Models\Role;
+use App\Http\Requests\UserRequest;
 use Illuminate\Http\Request;
+use App\Models\User;
 
 class AdminController extends Controller
 {
@@ -11,8 +15,9 @@ class AdminController extends Controller
      */
     public function index()
     {
-        //
-    }
+	    $listUser = User::orderBy('name', 'asc')->get();        
+        return view('admin.list', ['listUser' => $listUser]);
+	}
 
     /**
      * Show the form for creating a new resource.
@@ -33,10 +38,10 @@ class AdminController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
-    {
-        //
-    }
+    public function show(User $admin)
+	{
+		return view('admin.show', ['admin' => $admin]);
+	}
 
     /**
      * Show the form for editing the specified resource.
@@ -57,8 +62,16 @@ class AdminController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(User $admin)
     {
-        //
+        // History::create([
+            // 'user_id' => auth()->id(),
+            // 'action' => "Suppression d'un utilisateur",
+            // 'details' => "Utilisateur : '{$admin->name}'.",
+        // ]);
+
+        $admin->delete();
+
+        return redirect()->route('admin.index');
     }
 }
