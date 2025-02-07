@@ -15,7 +15,7 @@ class AdminController extends Controller
      */
     public function index()
     {
-	    $listUser = User::orderBy('name', 'asc')->get();        
+	    $listUser = User::orderBy('name', 'asc')->get();
         return view('admin.list', ['listUser' => $listUser]);
 	}
 

@@ -1,53 +1,53 @@
 @extends('template')
 
-@section('title') Gestion des Utilisateurs @endsection
+@section('title', 'Gestion des Utilisateurs')
 
 @section('content')
-<div class="container mt-4">
-    <div class="card">
-        <div class="card-header">
-            <h4>Liste des Utilisateurs</h4>
-        </div>
-        <div class="card-body">
-            <table class="table table-bordered table-striped">
+    <div class="user-management">
+        <h1>Liste des Utilisateurs</h1>
+        <div class="table-container">
+            <table>
                 <thead>
-                    <tr>
-                        <th scope="col">Nom d'utilisateur</th>
-                        <th scope="col">Email</th>
-                        <th scope="col">Actions</th>
-                    </tr>
+                <tr>
+                    <th>Nom d'utilisateur</th>
+                    <th>Email</th>
+                    <th>Rôle</th>
+                    <th>Actions</th>
+                </tr>
                 </thead>
                 <tbody>
-                    @foreach($listUser as $user)
+                @foreach($listUser as $user)
                     <tr>
                         <td>{{ $user->name }}</td>
                         <td>{{ $user->email }}</td>
+                        <td>{{ $user->getRoleNames()->join(', ') }}</td>
                         <td class="text-center">
                             @if(Auth::id() == $user->id)
-                                <p>Vous</p>
-                            @elseif($user->getRoleNames()->join(', ') == 'admin')
-                                <p>Administrateur</p>
-							@else
-                                <a href="{{ route('admin.show', $user->id) }}" class="btn btn-sm btn-info">
-                                    <i class="bi bi-eye"></i>
-                                </a>
-								<a href="{{ route('admin.edit', $user->id) }}" class="btn btn-sm btn-warning">
-									<i class="bi bi-pencil-square"></i> 
-								</a>
-                                <form action="{{ route('admin.destroy', $user) }}" method="POST" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer cet utilisateur ?');">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" class="btn btn-danger">
-                                        <i class="bi bi-trash"></i>
-                                    </button>
-                                </form>
-							@endif
+                                <span class="badge bg-info">Vous</span>
+                            @elseif($user->hasRole('admin'))
+                                <span class="badge bg-warning">Administrateur</span>
+                            @else
+                                <div class="actions-container">
+                                    <a href="{{ route('admin.show', $user->id) }}" class="btn btn-info" title="Voir">
+                                        <i class="fas fa-eye"></i>
+                                    </a>
+                                    <a href="{{ route('admin.edit', $user->id) }}" class="btn btn-warning" title="Modifier">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                    <form action="{{ route('admin.destroy', $user->id) }}" method="POST" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer cet utilisateur ?');">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="btn btn-danger" title="Supprimer">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                            @endif
                         </td>
                     </tr>
-                    @endforeach
+                @endforeach
                 </tbody>
             </table>
         </div>
     </div>
-</div>
 @endsection

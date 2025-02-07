@@ -1,4 +1,12 @@
-/* Styles généraux */
+.welcome-message {
+    font-size: 1.1em;
+    font-weight: 600;
+    color: #333; /* Couleur sobre */
+    margin-right: 20px;
+}
+
+
+/* general */
 body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
     background-color: #f4f7fa;
@@ -50,7 +58,7 @@ header .btn {
     font-size: 14px;
 }
 
-/* Hero section */
+/* Hero  */
 .hero {
     background-color: #1e2a38;
     color: white;
@@ -103,7 +111,7 @@ header .btn {
     color: white;
 }
 
-/* Features section */
+/* Features  */
 .features {
     background-color: #f4f7fa;
     padding: 60px 20px;
@@ -142,6 +150,11 @@ header .btn {
     text-align: center;
 }
 
+.container {
+    flex: 1;
+    padding: 20px;
+}
+
 /* Footer */
 footer {
     background-color: #1e2a38;
@@ -149,6 +162,7 @@ footer {
     text-align: center;
     padding: 20px;
     position: relative;
+    margin-top: auto;
 }
 
 footer a {
@@ -159,3 +173,296 @@ footer a {
 footer a:hover {
     text-decoration: underline;
 }
+
+/* tableau */
+.user-management {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+}
+
+.user-management h1 {
+    font-size: 2.5rem;
+    color: #007bff;
+    margin-bottom: 20px;
+    text-align: center;
+    font-weight: bold;
+}
+
+
+table {
+    width: 100%;
+    max-width: 1200px;
+    border-collapse: collapse;
+    margin: 20px 0;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    background-color: #ffffff;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+
+table th {
+    background-color: #007bff;
+    color: white;
+    font-size: 1.1rem;
+    padding: 15px;
+    text-align: center;
+    font-weight: bold;
+    border-bottom: 2px solid #0056b3;
+    position: relative;
+}
+
+
+table th:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 60%;
+    width: 1px;
+    background-color: rgba(255, 255, 255, 0.3);
+}
+
+table td {
+    background-color: #ffffff;
+    color: #333;
+    padding: 12px 15px;
+    border-top: 1px solid #e0e0e0;
+    font-size: 1rem;
+    text-align: center;
+}
+
+table tr:hover {
+    background-color: #f4f7fa;
+    transition: background-color 0.3s ease;
+}
+
+table tr:first-child th:first-child {
+    border-top-left-radius: 10px;
+}
+
+table tr:first-child th:last-child {
+    border-top-right-radius: 10px;
+}
+
+table tr:last-child td:first-child {
+    border-bottom-left-radius: 10px;
+}
+
+table tr:last-child td:last-child {
+    border-bottom-right-radius: 10px;
+}
+
+/*  boutons d'action dans le tableau */
+table .btn {
+    padding: 8px 12px;
+    font-size: 0.9rem;
+    margin: 2px;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+table .btn-info {
+    background-color: #00c1d4;
+    border: none;
+    color: white;
+}
+
+table .btn-info:hover {
+    background-color: #028b96;
+}
+
+table .btn-warning {
+    background-color: #ffc107;
+    border: none;
+    color: white;
+}
+
+table .btn-warning:hover {
+    background-color: #e0a800;
+}
+
+table .btn-danger {
+    background-color: #dc3545;
+    border: none;
+    color: white;
+}
+
+table .btn-danger:hover {
+    background-color: #c82333;
+}
+
+
+.actions-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px; /* Espacement entre les boutons */
+}
+
+.actions-container .btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 12px;
+    font-size: 0.9rem;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+.actions-container .btn-info {
+    background-color: #00c1d4;
+    border: none;
+    color: white;
+}
+
+.actions-container .btn-info:hover {
+    background-color: #028b96;
+}
+
+.actions-container .btn-warning {
+    background-color: #ffc107;
+    border: none;
+    color: white;
+}
+
+.actions-container .btn-warning:hover {
+    background-color: #e0a800;
+}
+
+.actions-container .btn-danger {
+    background-color: #dc3545;
+    border: none;
+    color: white;
+}
+
+.actions-container .btn-danger:hover {
+    background-color: #c82333;
+}
+
+/* page show */
+.user-details {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.user-details .card {
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.user-details .card-header {
+    background-color: #007bff;
+    color: white;
+    border-radius: 10px 10px 0 0;
+    padding: 20px;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.user-details .card-body {
+    padding: 20px;
+}
+
+.user-details .card-body h5 {
+    font-size: 1.2rem;
+    color: #007bff;
+    margin-bottom: 10px;
+}
+
+.user-details .card-body p {
+    font-size: 1rem;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.user-details .badge {
+    font-size: 0.9rem;
+    padding: 8px 12px;
+    border-radius: 20px;
+}
+
+.user-details .badge.bg-success {
+    background-color: #28a745 !important;
+}
+
+.user-details .badge.bg-secondary {
+    background-color: #19ba91 !important;
+}
+
+.user-details .card-footer {
+    background-color: #f8f9fa;
+    border-top: 1px solid #e0e0e0;
+    border-radius: 0 0 10px 10px;
+    padding: 15px 20px;
+    text-align: right;
+}
+
+.user-details .btn-primary {
+    background-color: #007bff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-size: 1rem;
+    transition: background-color 0.3s ease;
+}
+
+.user-details .btn-primary:hover {
+    background-color: #32bbe0;
+}
+
+
+
+/* Styles  page d'erreur */
+.error-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 70vh;
+    padding: 20px;
+    background-color: #f4f7fa;
+}
+
+.error-content {
+    text-align: center;
+    max-width: 600px;
+    padding: 40px;
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.error-content h1 {
+    font-size: 2.5rem;
+    color: #007bff;
+    margin-bottom: 20px;
+}
+
+.error-content p {
+    font-size: 1.2rem;
+    color: #333;
+    margin-bottom: 30px;
+}
+
+.error-content .btn-primary {
+    background-color: #00c1d4;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 5px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: white;
+    transition: background-color 0.3s ease;
+    text-decoration: none;
+}
+
+.error-content .btn-primary:hover {
+    background-color: #028b96;
+}
+
+
