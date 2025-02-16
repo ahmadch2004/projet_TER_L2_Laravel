@@ -36,6 +36,7 @@
     @yield('content')
 </main>
 
+
 <footer>
     <p>&copy; 2025 CollectionMania | <a href="#">Conditions d'utilisation</a> | <a href="#">Politique de confidentialité</a></p>
 </footer>

@@ -1,18 +1,23 @@
 .welcome-message {
     font-size: 1.1em;
     font-weight: 600;
-    color: #333; /* Couleur sobre */
+    color: #333;
     margin-right: 20px;
 }
 
 
 /* general */
 body {
+    height: 100%;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
     background-color: #f4f7fa;
     margin: 0;
     padding: 0;
     color: #333;
+}
+
+main {
+    flex: 1;
 }
 
 a {
@@ -464,5 +469,4 @@ table .btn-danger:hover {
 .error-content .btn-primary:hover {
     background-color: #028b96;
 }
-
 

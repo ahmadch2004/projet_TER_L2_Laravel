@@ -1,23 +1,25 @@
 @extends('template')
 
-@section('title', 'Bienvenue sur l\'accueil')
+@section('title', 'Espace Administrateur - CollectionMania')
 
 @section('content')
     <section class="hero">
         <div class="container">
-            <h1>Bienvenue sur la page d'accueil</h1>
-            <p>Ceci est une page index simple.</p>
-            <a href="{{ route('admin.index') }}" class="btn btn-primary">
-                <i class="fas fa-users"></i> Aller à la page des Utilisateurs
-            </a>
-            <div class="cta-buttons">
-                <form method="post" action="{{ route('logout') }}">
-                    @csrf
-                    <button type="submit" class="btn btn-secondary">
-                        <i class="fas fa-sign-out-alt"></i> Déconnexion
-                    </button>
-                </form>
+            <h1>Bienvenue sur l'espace Administrateur</h1>
+            <p>Gérez les utilisateurs, surveillez les activités et assurez le bon fonctionnement de la plateforme.</p>
+            <div class="container d-flex justify-content-center">
+                <div class="cta-buttons">
+                    <a href="{{ route('admin.index') }}" class="btn btn-primary">
+                        <i class="fas fa-users"></i> Gestion des Utilisateurs
+                    </a>
+                </div>
             </div>
+        </div>
+    </section>
+    <section class="features">
+        <div class="container">
+            <h2>Outils Administrateurs</h2>
+            <p>Accédez aux outils de gestion des comptes, aux paramètres de modération et aux statistiques de la plateforme.</p>
         </div>
     </section>
 @endsection
