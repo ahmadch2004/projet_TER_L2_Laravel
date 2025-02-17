@@ -31,13 +31,21 @@ class RegisteredUserController extends Controller
     {
         $request->validate([
             'name' => ['required', 'string', 'max:255'],
+            'f_name' => ['nullable', 'string', 'max:255'],
             'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:'.User::class],
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
+			'ph_number' => ['nullable', 'string', 'max:25'],
+			'address' => ['nullable', 'string', 'max:255'],
+			'b_date' => ['nullable', 'date'],
         ]);
 
         $user = User::create([
             'name' => $request->name,
+			'f_name' => $request->f_name,
+			'address' => $request->address,
             'email' => $request->email,
+			'b_date' => $request->b_date,
+			'ph_number' => $request->ph_number,
             'password' => Hash::make($request->password),
         ]);
 

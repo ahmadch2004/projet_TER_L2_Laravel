@@ -8,6 +8,13 @@
             <x-text-input id="name" class="block mt-1 w-full" type="text" name="name" :value="old('name')" required autofocus autocomplete="name" />
             <x-input-error :messages="$errors->get('name')" class="mt-2" />
         </div>
+		
+		<!-- First_Name -->
+        <div>
+            <x-input-label for="f_name" :value="__('Prénom')" />
+            <x-text-input id="f_name" class="block mt-1 w-full" type="text" name="f_name" :value="old('f_name')" autofocus autocomplete="f_name" />
+            <x-input-error :messages="$errors->get('f_name')" class="mt-2" />
+        </div>
 
         <!-- Email Address -->
         <div class="mt-4">
@@ -15,6 +22,27 @@
             <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autocomplete="username" />
             <x-input-error :messages="$errors->get('email')" class="mt-2" />
         </div>
+		
+		 <!-- Date of Birth -->
+        <div class="mt-4">
+            <x-input-label for="b_date" :value="__('Date de naissance')" />
+            <x-text-input id="b_date" class="block mt-1 w-full" type="date" name="b_date" :value="old('b_date')" />
+            <x-input-error :messages="$errors->get('b_date')" class="mt-2" />
+        </div>
+		
+		 <!-- Adresse -->
+		<div class="mt-4">
+			<x-input-label for="address" :value="__('Adresse')" />
+			<x-text-input id="address" class="block mt-1 w-full" type="text" name="address" :value="old('address')" autocomplete="address" />
+			<x-input-error :messages="$errors->get('address')" class="mt-2" />
+		</div>
+		
+		<!-- Phone Number -->
+		<div class="mt-4">
+			<x-input-label for="ph_number" :value="__('Numéro de téléphone')" />
+			<x-text-input id="ph_number" class="block mt-1 w-full" type="tel" name="ph_number" :value="old('ph_number')" autocomplete="tel" />
+			<x-input-error :messages="$errors->get('ph_number')" class="mt-2" />
+		</div>
 
         <!-- Password -->
         <div class="mt-4">
