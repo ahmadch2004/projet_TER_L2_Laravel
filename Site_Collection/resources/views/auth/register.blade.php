@@ -1,80 +1,67 @@
 <x-guest-layout>
-    <form method="POST" action="{{ route('register') }}">
+    <h2 class="text-center text-3xl font-bold text-indigo-600 mb-6">{{ __('Inscription') }}</h2>
+    <form class="space-y-4" method="POST" action="{{ route('register') }}">
         @csrf
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+                <x-input-label for="name" :value="__('Nom')" />
+                <x-text-input id="name" class="mt-1 w-full border border-indigo-300 rounded-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500" type="text" name="name" :value="old('name')" required autocomplete="name" />
+                <x-input-error :messages="$errors->get('name')" />
+            </div>
 
-        <!-- Name -->
-        <div>
-            <x-input-label for="name" :value="__('Name')" />
-            <x-text-input id="name" class="block mt-1 w-full" type="text" name="name" :value="old('name')" required autofocus autocomplete="name" />
-            <x-input-error :messages="$errors->get('name')" class="mt-2" />
+            <div>
+                <x-input-label for="f_name" :value="__('Prénom')" />
+                <x-text-input id="f_name" class="mt-1 w-full border border-indigo-300 rounded-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500" type="text" name="f_name" :value="old('f_name')" autocomplete="f_name" />
+                <x-input-error :messages="$errors->get('f_name')" />
+            </div>
         </div>
-		
-		<!-- First_Name -->
         <div>
-            <x-input-label for="f_name" :value="__('Prénom')" />
-            <x-text-input id="f_name" class="block mt-1 w-full" type="text" name="f_name" :value="old('f_name')" autofocus autocomplete="f_name" />
-            <x-input-error :messages="$errors->get('f_name')" class="mt-2" />
-        </div>
-
-        <!-- Email Address -->
-        <div class="mt-4">
             <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autocomplete="username" />
-            <x-input-error :messages="$errors->get('email')" class="mt-2" />
+            <x-text-input id="email" class="mt-1 w-full border border-indigo-300 rounded-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500" type="email" name="email" :value="old('email')" required autocomplete="email" />
+            <x-input-error :messages="$errors->get('email')" />
         </div>
-		
-		 <!-- Date of Birth -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+                <x-input-label for="b_date" :value="__('Date de naissance')" />
+                <x-text-input id="b_date" class="mt-1 w-full border border-indigo-300 rounded-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500" type="date" name="b_date" value="{{ old('b_date') ?? '' }}" />
+                <x-input-error :messages="$errors->get('b_date')" />
+            </div>
+
+            <div>
+                <x-input-label for="ph_number" :value="__('Numéro de téléphone')" />
+                <x-text-input id="ph_number" class="mt-1 w-full border border-indigo-300 rounded-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500" type="tel" name="ph_number" :value="old('ph_number')" autocomplete="tel" />
+                <x-input-error :messages="$errors->get('ph_number')" />
+            </div>
+        </div>
+        <div>
+            <x-input-label for="address" :value="__('Adresse')" />
+            <x-text-input id="address" class="mt-1 w-full border border-indigo-300 rounded-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500" type="text" name="address" :value="old('address')" autocomplete="address" />
+            <x-input-error :messages="$errors->get('address')" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+                <x-input-label for="password" :value="__('Mot de passe')" />
+                <x-text-input id="password" class="mt-1 w-full border border-indigo-300 rounded-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500" type="password" name="password" required autocomplete="new-password" />
+                <x-input-error :messages="$errors->get('password')" />
+            </div>
+
+            <div>
+                <x-input-label for="password_confirmation" :value="__('Confirmer le mot de passe')" />
+                <x-text-input id="password_confirmation" class="mt-1 w-full border border-indigo-300 rounded-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500" type="password" name="password_confirmation" required autocomplete="new-password" />
+                <x-input-error :messages="$errors->get('password_confirmation')" />
+            </div>
+        </div>
         <div class="mt-4">
-            <x-input-label for="b_date" :value="__('Date de naissance')" />
-            <x-text-input id="b_date" class="block mt-1 w-full" type="date" name="b_date" :value="old('b_date')" />
-            <x-input-error :messages="$errors->get('b_date')" class="mt-2" />
+            <button type="submit" class="w-full bg-indigo-600 text-white font-semibold py-2 px-4 rounded-md hover:bg-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:ring-opacity-50">
+                {{ __('S\'inscrire') }}
+            </button>
         </div>
-		
-		 <!-- Adresse -->
-		<div class="mt-4">
-			<x-input-label for="address" :value="__('Adresse')" />
-			<x-text-input id="address" class="block mt-1 w-full" type="text" name="address" :value="old('address')" autocomplete="address" />
-			<x-input-error :messages="$errors->get('address')" class="mt-2" />
-		</div>
-		
-		<!-- Phone Number -->
-		<div class="mt-4">
-			<x-input-label for="ph_number" :value="__('Numéro de téléphone')" />
-			<x-text-input id="ph_number" class="block mt-1 w-full" type="tel" name="ph_number" :value="old('ph_number')" autocomplete="tel" />
-			<x-input-error :messages="$errors->get('ph_number')" class="mt-2" />
-		</div>
-
-        <!-- Password -->
-        <div class="mt-4">
-            <x-input-label for="password" :value="__('Password')" />
-
-            <x-text-input id="password" class="block mt-1 w-full"
-                            type="password"
-                            name="password"
-                            required autocomplete="new-password" />
-
-            <x-input-error :messages="$errors->get('password')" class="mt-2" />
-        </div>
-
-        <!-- Confirm Password -->
-        <div class="mt-4">
-            <x-input-label for="password_confirmation" :value="__('Confirm Password')" />
-
-            <x-text-input id="password_confirmation" class="block mt-1 w-full"
-                            type="password"
-                            name="password_confirmation" required autocomplete="new-password" />
-
-            <x-input-error :messages="$errors->get('password_confirmation')" class="mt-2" />
-        </div>
-
-        <div class="flex items-center justify-end mt-4">
-            <a class="underline text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 dark:focus:ring-offset-gray-800" href="{{ route('login') }}">
-                {{ __('Already registered?') }}
+        <div class="text-center mt-4">
+            <a href="{{ route('login') }}" class="text-indigo-600 hover:text-indigo-500 text-sm">
+                {{ __('Déjà inscrit ? Connectez-vous') }}
             </a>
-
-            <x-primary-button class="ms-4">
-                {{ __('Register') }}
-            </x-primary-button>
         </div>
     </form>
+    </div>
+    </div>
 </x-guest-layout>
