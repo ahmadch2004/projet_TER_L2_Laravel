@@ -8,8 +8,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Objet extends Model
 {
-    use hasfactorie
-	
+    use HasFactory;
+
 	protected $fillable = [
         'nom_objet',
         'description_objet',
@@ -18,12 +18,19 @@ class Objet extends Model
         'id_collection',
         'id_user',
     ];
-	
-	public function utilisateur(){
-        return $this->belongsTo(User::class);
+
+    public function utilisateur(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'id_user');
     }
-	
+
 	public function collection() : BelongsTo {
         return $this->belongsTo(Collection::class);
     }
+
+    public function avis() : HasMany
+    {
+        return $this->hasMany(Avis::class, 'id_objet');
+    }
+
 }
