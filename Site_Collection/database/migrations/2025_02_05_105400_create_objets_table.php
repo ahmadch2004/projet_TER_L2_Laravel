@@ -14,10 +14,11 @@ return new class extends Migration
         Schema::create('objets', function (Blueprint $table) {
             $table->id();
 			$table->string('nom_objet', 50);
+			$table->string('mot_clé', 50);
 			$table->string('description_objet', 100);
 			$table->boolean('statut_auth')->default(false);
 			$table->boolean('unicite')->default(false);
-			$table->foreignId('id_user')->nullable()->constrained('users')->onDelete('cascade');
+			$table->foreignId('collection_id')->constrained('collections');
             $table->timestamps();
         });
     }

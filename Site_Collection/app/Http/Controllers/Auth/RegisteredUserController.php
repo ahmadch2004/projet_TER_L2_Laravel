@@ -48,6 +48,8 @@ class RegisteredUserController extends Controller
 			'ph_number' => $request->ph_number,
             'password' => Hash::make($request->password),
         ]);
+		
+		$user->assignRole('collectionneur');
 
         event(new Registered($user));
 

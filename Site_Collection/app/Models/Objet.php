@@ -15,22 +15,13 @@ class Objet extends Model
         'description_objet',
         'statut_auth',
         'unicite',
-        'id_collection',
-        'id_user',
+        'collection_id',
+        'user_id',
     ];
 
-    public function utilisateur(): BelongsTo
-    {
-        return $this->belongsTo(User::class, 'id_user');
-    }
-
-	public function collection() : BelongsTo {
-        return $this->belongsTo(Collection::class);
-    }
-
-    public function avis() : HasMany
-    {
-        return $this->hasMany(Avis::class, 'id_objet');
-    }
+	public function collection(): BelongsTo
+	{
+		return $this->belongsTo(Collection::class, 'collection_id');
+	}
 
 }

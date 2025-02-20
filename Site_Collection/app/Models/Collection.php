@@ -12,17 +12,15 @@ class Collection extends Model
 {
     use HasFactory;
 
-    protected $table = 'collections';
-
     protected $fillable = [
         'nom_collection',
         'visibilite',
-        'id_objet',
-		'id_user',
+        'objet_id',
+		'user_id',
     ];
 
 	public function utilisateur(){
-        return $this->belongsTo(User::class, 'id_user');
+        return $this->belongsTo(User::class, 'user_id');
     }
 
 	public function objets() : BelongsToMany {

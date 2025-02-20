@@ -13,9 +13,10 @@ return new class extends Migration
     {
         Schema::create('trocs', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('id_user_propose')->constrained('users')->onDelete('cascade');
-            $table->foreignId('id_user_recoit')->constrained('users')->onDelete('cascade');
+            $table->foreignId('proposeur_id')->constrained('users');
+            $table->foreignId('receveur_id')->constrained('users');
             $table->enum('statut', ['en attente', 'accepté', 'refusé'])->default('en attente');
+			$table->date('troc_date');
             $table->timestamps();
         });
     }

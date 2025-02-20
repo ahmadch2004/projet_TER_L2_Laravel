@@ -13,9 +13,9 @@ return new class extends Migration
     {
         Schema::create('avis', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('id_user')->constrained('users')->onDelete('cascade');
-            $table->foreignId('id_user_cible')->nullable()->constrained('users')->onDelete('cascade');
-            $table->foreignId('id_objet')->nullable()->constrained('objets')->onDelete('cascade');
+            $table->foreignId('user_id')->constrained('users');
+            $table->foreignId('cible_id')->constrained('users');
+            $table->foreignId('troc_id')->constrained('trocs');
             $table->integer('note');
             $table->timestamps();
         });

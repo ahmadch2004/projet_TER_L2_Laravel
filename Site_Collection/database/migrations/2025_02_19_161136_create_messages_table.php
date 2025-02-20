@@ -13,11 +13,11 @@ return new class extends Migration
     {
         Schema::create('messages', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('id_user')->constrained('users')->onDelete('cascade');
-            $table->foreignId('id_conversation')->constrained('conversations')->onDelete('cascade');
-            $table->text('contenu');
-            $table->boolean('est_lu')->default(false);
-            $table->timestamp('envoye_a')->useCurrent();
+            $table->foreignId('user_id')->constrained('users');
+            $table->foreignId('conversation_id')->constrained('conversations');
+            $table->string('contenu');
+            $table->boolean('lu')->default(false);
+            // $table->timestamp('envoye_a')->useCurrent();
             $table->timestamps();
         });
     }

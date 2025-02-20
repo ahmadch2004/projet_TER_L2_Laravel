@@ -11,10 +11,10 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('objet_collection', function (Blueprint $table) {
-            $table->primary(['id_objet', 'id_collection']);
-            $table->foreignId('id_objet')->constrained('objets');
-            $table->foreignId('id_collection')->constrained('collections');
+        Schema::create('objet_troc', function (Blueprint $table) {
+            $table->primary(['objet_id', 'troc_id']);			
+			$table->foreignId('objet_id')->constrained('objets');
+            $table->foreignId('troc_id')->constrained('trocs');
             $table->timestamps();
         });
     }
@@ -24,6 +24,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('objet_collection');
+        Schema::dropIfExists('objet_troc');
     }
 };

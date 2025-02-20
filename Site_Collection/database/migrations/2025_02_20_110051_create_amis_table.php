@@ -11,12 +11,14 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('obtenir', function (Blueprint $table) {
+        Schema::create('amis', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('id_user')->constrained('users')->onDelete('cascade');
-            $table->foreignId('role_id')->constrained('roles')->onDelete('cascade');
-            $table->timestamps();
-            $table->unique(['id_user', 'role_id']);
+			$table->foreignId('user_id')->constrained('users')->onDelete('cascade');
+			$table->foreignId('ami_id')->constrained('users')->onDelete('cascade');
+			$table->boolean('statut')->default(false);
+			$table->timestamps();
+    
+			$table->unique(['user_id', 'ami_id']);
         });
     }
 
@@ -25,6 +27,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('obtenir');
+        Schema::dropIfExists('amis');
     }
 };

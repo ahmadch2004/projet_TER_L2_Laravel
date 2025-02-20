@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('nom_collection', 50);
             $table->boolean('visibilite')->default(true);
-            $table->foreignId('id_user')->nullable()->constrained('users')->onDelete('cascade');
+            $table->foreignId('user_id')->constrained('users');
             $table->timestamps();
         });
     }

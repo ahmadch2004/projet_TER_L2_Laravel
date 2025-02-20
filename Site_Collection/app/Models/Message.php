@@ -10,24 +10,22 @@ class Message extends Model
 {
     use HasFactory;
 
-    protected $table = 'messages';
-
     protected $fillable = [
-        'id_user',
-        'id_conversation',
+        'user_id',
+        'conversation_id',
         'contenu',
-        'est_lu',
-        'envoye_a',
+        'lu',
+        //'envoye_a',
     ];
 
     public function utilisateur(): BelongsTo
     {
-        return $this->belongsTo(User::class, 'id_user');
+        return $this->belongsTo(User::class, 'user_id');
     }
 
 
     public function conversation(): BelongsTo
     {
-        return $this->belongsTo(Conversation::class, 'id_conversation');
+        return $this->belongsTo(Conversation::class, 'conversation_id');
     }
 }

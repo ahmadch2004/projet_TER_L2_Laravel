@@ -10,28 +10,26 @@ class Avis extends Model
 {
     use HasFactory;
 
-    protected $table = 'avis';
-
     protected $fillable = [
-        'id_user',
-        'id_user_cible',
-        'id_objet',
+        'user_id',
+        'cible_id',
+        'troc_id',
         'note',
         'commentaire',
     ];
 
     public function utilisateur()
     {
-        return $this->belongsTo(User::class, 'id_user');
+        return $this->belongsTo(User::class, 'user_id');
     }
 
     public function utilisateurCible()
     {
-        return $this->belongsTo(User::class, 'id_user_cible');
+        return $this->belongsTo(User::class, 'cible_id');
     }
 
     public function objet()
     {
-        return $this->belongsTo(Objet::class, 'id_objet');
+        return $this->belongsTo(Troc::class, 'troc_id');
     }
 }

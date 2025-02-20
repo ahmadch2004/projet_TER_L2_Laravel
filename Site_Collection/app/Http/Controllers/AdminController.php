@@ -46,17 +46,34 @@ class AdminController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
-    {
-        //
-    }
+    public function edit(User $admin)
+	{
+		if(Gate::denies('update', $item)) {
+          return redirect()->route('home')->with('error', "Vous n'avez pas le droit de modifier cet utilisateur.");
+        }
+		$roles = Role::all();
+		return view('admin.edit', ['admin' => $admin, 'roles' => $roles]);
+	}
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(UserRequest $request, User $admin)
     {
-        //
+		if(Gate::denies('update', $item)) {
+          return redirect()->route('home')->with('error', "Vous n'avez pas le droit de modifier cet utilisateur.");
+        }
+		$request->validated();
+		$admin->update($request->input());
+        $admin->syncRoles([$request->role]);;
+
+        // History::create([
+            // 'user_id' => auth()->id(),
+            // 'action' => "Modification d'un utilisateur",
+            // 'details' => "Utilisateur : '{$admin->name}'.",
+        // ]);
+        
+        return redirect()->route('admin.index', ['admin' => $admin]); 
     }
 
     /**
@@ -64,6 +81,9 @@ class AdminController extends Controller
      */
     public function destroy(User $admin)
     {
+		if(Gate::denies('delete', $item)) {
+          return redirect()->route('home')->with('error', "Vous n'avez pas le droit de supprimer cet utilisateur.");
+        }
         // History::create([
             // 'user_id' => auth()->id(),
             // 'action' => "Suppression d'un utilisateur",

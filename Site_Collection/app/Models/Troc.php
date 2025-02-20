@@ -11,28 +11,27 @@ class Troc extends Model
 {
     use HasFactory;
 
-    protected $table = 'trocs';
-
     protected $fillable = [
-        'id_user_propose',
-        'id_user_recoit',
+        'proposeur_id',
+        'receveur_id',
         'statut',
+        'troc_date',
     ];
 
 
     public function utilisateurPropose(): BelongsTo
     {
-        return $this->belongsTo(User::class, 'id_user_propose');
+        return $this->belongsTo(User::class, 'proposeur_id');
     }
 
 
     public function utilisateurRecoit(): BelongsTo
     {
-        return $this->belongsTo(User::class, 'id_user_recoit');
+        return $this->belongsTo(User::class, 'receveur_id');
     }
 
     public function objets(): BelongsToMany
     {
-        return $this->belongsToMany(Objet::class, 'impliquer', 'id_troc', 'id_objet');
+        return $this->belongsToMany(Objet::class, 'objet_troc', 'id_troc', 'id_objet');
     }
 }

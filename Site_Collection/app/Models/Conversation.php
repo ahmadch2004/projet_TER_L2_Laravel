@@ -11,20 +11,18 @@ class Conversation extends Model
 {
     use HasFactory;
 
-    protected $table = 'conversations';
-
     protected $fillable = [
-        'nom_conversation',
+        'nom_conv',
     ];
 
 
     public function participants(): BelongsToMany
     {
-        return $this->belongsToMany(User::class, 'participe', 'id_conversation', 'id_user');
+        return $this->belongsToMany(User::class, 'user_conversation', 'conversation_id', 'user_id');
     }
 
     public function messages(): HasMany
     {
-        return $this->hasMany(Message::class, 'id_conversation');
+        return $this->hasMany(Message::class, 'conversation_id');
     }
 }

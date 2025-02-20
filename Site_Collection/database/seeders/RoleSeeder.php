@@ -17,15 +17,14 @@ class RoleSeeder extends Seeder
         $role = Role::create(['name' => 'admin']);
         $role->givePermissionTo(Permission::create(['name' => 'edit user']));
         $role->givePermissionTo(Permission::create(['name' => 'delete user']));
+		
+		$role = Role::create(['name' => 'expert']);
+		$role->givePermissionTo(Permission::create(['name' => 'valid objet']));
         
         $role = Role::create(['name' => 'collectionneur']);
-        // $role->givePermissionTo(Permission::create(['name' => 'create item']));
-        // $role->givePermissionTo(Permission::create(['name' => 'edit item']));
-        // $role->givePermissionTo(Permission::create(['name' => 'delete item']));
 		
-		$role = Role::create(['name' => 'visiteur']);
-        
-        Permission::create(['name' => 'edit user']);
-        Permission::create(['name' => 'delete user']);
+		Permission::create(['name' => 'create collection']);
+        Permission::create(['name' => 'delete collection']);
+       
     }
 }

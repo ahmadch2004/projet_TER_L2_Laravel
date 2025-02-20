@@ -28,7 +28,6 @@ class User extends Authenticatable
         'ph_number',
         'email',
         'password',
-		'Indice_confiance', //Pourquoi il y'a 2 indice confiance ???
     ];
 
     /**
@@ -56,43 +55,62 @@ class User extends Authenticatable
 
     public function collections()
     {
-        return $this->hasMany(Collection::class, 'id_user');
+        return $this->hasMany(Collection::class, 'user_id');
     }
 
     public function avisDonnes()
-    {
-        return $this->hasMany(Avis::class, 'id_user');
-    }
+	{
+		return $this->hasMany(Avis::class, 'user_id');
+	}
 
-    public function avisRecus()
-    {
-        return $this->hasMany(Avis::class, 'id_user_cible');
-    }
+	public function avisRecus()
+	{
+		return $this->hasMany(Avis::class, 'cible_id');
+	}	
 
     public function objets()
     {
-        return $this->hasMany(Objet::class, 'id_user');
+        return $this->hasMany(Objet::class, 'user_id');
     }
 
-    public function trocsProposes()
-    {
-        return $this->hasMany(Troc::class, 'id_user_propose');
-    }
+	public function trocsProposes()
+	{
+		return $this->hasMany(Troc::class, 'proposeur_id');
+	}
 
-    public function trocsRecus()
-    {
-        return $this->hasMany(Troc::class, 'id_user_recoit');
-    }
+	public function trocsRecus()
+	{
+		return $this->hasMany(Troc::class, 'receveur_id');
+	}
 
     public function conversations()
     {
-        return $this->belongsToMany(Conversation::class, 'participe', 'id_user', 'id_conversation');
+        return $this->belongsToMany(Conversation::class, 'user_conversation', 'user_id', 'conversation_id');
     }
 
     public function messages()
     {
-        return $this->hasMany(Message::class, 'id_user');
+        return $this->hasMany(Message::class, 'user_id');
     }
+	
+	function amis()
+	{
+		return $this->belongsToMany(User::class, 'amis', 'user_id', 'ami_id')
+					->withPivot('statut')
+					->withTimestamps();
+	}
 
+	public function demandesAmis()
+	{
+		return $this->belongsToMany(User::class, 'amis', 'ami_id', 'user_id')
+					->withPivot('statut')
+					->withTimestamps();
+	}
+	
+	public function getFormattedPhoneNumber()
+	{
+    // Exemple de formatage simple
+		return preg_replace('/(\d{2})(?=\d)/', '$1 ', $this->ph_number); // Ajoute des espaces tous les 2 chiffres
+	}
 
 }
