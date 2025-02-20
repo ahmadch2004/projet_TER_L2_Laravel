@@ -9,15 +9,15 @@
                 <h4 class="mb-0">Détails de l'utilisateur</h4>
             </div>
             <div class="card-body">
-			
+
 				<!-- Nom -->
                 <div class="mb-3">
                     <h5>Nom :</h5>
                     <p>{{ $admin->name }}</p>
                 </div>
-				
+
 				<!-- Prénom -->
-				@if (!empty($admin->f_name)) 
+				@if (!empty($admin->f_name))
                     <div class="mb-3">
                         <h5>Prénom :</h5>
                         <p>{{ $admin->f_name }}</p>
@@ -29,31 +29,31 @@
                     <h5>Email :</h5>
                     <p>{{ $admin->email }}</p>
                 </div>
-				
+
 				<!-- date de naissance -->
-				@if (!empty($admin->b_date)) 
+				@if (!empty($admin->b_date))
                     <div class="mb-3">
                         <h5>Date de naissance :</h5>
                         <p>{{ \Carbon\Carbon::parse($admin->b_date)->format('d/m/Y') }}</p>
                     </div>
                 @endif
-				
+
 				<!-- numéro de téléphone -->
-				@if (!empty($admin->ph_number)) 
+				@if (!empty($admin->ph_number))
                     <div class="mb-3">
                         <h5>numéro de téléphone :</h5>
                         <p>{{ $admin->getFormattedPhoneNumber() }}</p>
                     </div>
                 @endif
-				
+
 				<!-- adresse -->
-				@if (!empty($admin->address)) 
+				@if (!empty($admin->address))
                     <div class="mb-3">
                         <h5>adresse :</h5>
                         <p>{{ $admin->address }}</p>
                     </div>
                 @endif
-				
+
                 <div class="mb-3">
                     <h5>Rôle :</h5>
                     <p>
@@ -64,9 +64,9 @@
                         @endif
                     </p>
                 </div>
-				
+
 				<!-- indice de confiance -->
-				@if (!empty($admin->ind_conf)) 
+				@if (!empty($admin->ind_conf))
                     <div class="mb-3">
                         <h5>indice de confiance :</h5>
                         <p>{{ $admin->ind_conf }}</p>
