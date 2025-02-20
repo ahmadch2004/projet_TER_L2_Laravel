@@ -7,7 +7,7 @@
         <div class="container">
             <h1>Bienvenue sur l'espace Administrateur</h1>
             <p>Gérez les utilisateurs, surveillez les activités et assurez le bon fonctionnement de la plateforme.</p>
-			@can('edite user')
+			@can('edit user')
             <div class="container d-flex justify-content-center">
                 <div class="cta-buttons">
                     <a href="{{ route('admin.index') }}" class="btn btn-primary">

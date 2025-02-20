@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Support\Facades\Auth;
 use Spatie\Permission\Models\Role;
 use App\Http\Requests\UserRequest;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Http\Request;
 use App\Models\User;
 
@@ -48,7 +49,7 @@ class AdminController extends Controller
      */
     public function edit(User $admin)
 	{
-		if(Gate::denies('update', $item)) {
+		if(Gate::denies('update', $admin)) {
           return redirect()->route('home')->with('error', "Vous n'avez pas le droit de modifier cet utilisateur.");
         }
 		$roles = Role::all();
@@ -60,7 +61,7 @@ class AdminController extends Controller
      */
     public function update(UserRequest $request, User $admin)
     {
-		if(Gate::denies('update', $item)) {
+		if(Gate::denies('update', $admin)) {
           return redirect()->route('home')->with('error', "Vous n'avez pas le droit de modifier cet utilisateur.");
         }
 		$request->validated();
@@ -81,7 +82,7 @@ class AdminController extends Controller
      */
     public function destroy(User $admin)
     {
-		if(Gate::denies('delete', $item)) {
+		if(Gate::denies('delete', $admin)) {
           return redirect()->route('home')->with('error', "Vous n'avez pas le droit de supprimer cet utilisateur.");
         }
         // History::create([
