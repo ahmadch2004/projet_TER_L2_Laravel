@@ -1,22 +1,11 @@
 <?php
 
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Hash;
-use App\Models\User;
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Api\AuthController;
 
-Route::post('/login', function (Request $request) {
-    $user = User::where('email', $request->email)->first();
-
-    if ($user && Hash::check($request->password, $user->password)) {
-        return response()->json([
-            'success' => true,
-            'message' => 'Connexion réussie',
-            'user' => $user
-        ]);
-    } else {
-        return response()->json([
-            'success' => false,
-            'message' => 'Email ou mot de passe incorrect'
-        ], 401);
-    }
+Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
+    return $request->user();
 });
+
+Route::post('/login', [AuthController::class, 'login']);
