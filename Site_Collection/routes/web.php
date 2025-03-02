@@ -15,8 +15,8 @@ Route::get('/', function () {
 	return view('welcome');
 })->name('home');
 
-Route::get('/admin', [AdminController::class, 'index'])->name('admin');
 Route::resource('admin', AdminController::class)->missing(function() { return redirect('error'); });
+Route::resource('collection', CollectionController::class)->missing(function() { return redirect('error'); });
 
 
 

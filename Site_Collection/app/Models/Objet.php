@@ -13,6 +13,7 @@ class Objet extends Model
 	protected $fillable = [
         'nom_objet',
         'description_objet',
+        'image',
         'statut_auth',
         'unicite',
         'collection_id',

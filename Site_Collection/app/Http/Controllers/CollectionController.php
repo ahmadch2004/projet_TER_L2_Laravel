@@ -3,6 +3,9 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Http\Requests\CollectionRequest;
+use App\Models\Collection;
+use App\Models\User;
 
 class CollectionController extends Controller
 {
@@ -11,7 +14,8 @@ class CollectionController extends Controller
      */
     public function index()
     {
-       return view('welcome');
+       $collectionList = Collection::orderby('nom_collection','asc')->get();
+       return view('collections.list',['collectionList' => $collectionList]);
     }
 
     /**
@@ -19,16 +23,21 @@ class CollectionController extends Controller
      */
     public function create()
     {
-        //
+        $user = auth()->id();
+        return view('collections.create',['user' => $user,]);
     }
 
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
-    {
-        //
-    }
+    public function store(CollectionRequest $request)
+{
+    $data = $request->validated();
+    $data['user_id'] = auth()->id();
+    Collection::create($data);
+
+    return redirect()->route('collection.index');
+}
 
     /**
      * Display the specified resource.
@@ -49,9 +58,10 @@ class CollectionController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(CollectionRequest $request, string $id)
     {
-        //
+        $request->validated();
+        return redirect()->route('collections.index');
     }
 
     /**

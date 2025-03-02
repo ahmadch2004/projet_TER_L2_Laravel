@@ -16,7 +16,7 @@
                 </tr>
                 </thead>
                 <tbody>
-                @foreach($listUser as $user)
+                @foreach($userList as $user)
                     <tr>
                         <td>{{ $user->name }}</td>
                         <td>{{ $user->email }}</td>

@@ -16,8 +16,8 @@ class AdminController extends Controller
      */
     public function index()
     {
-	    $listUser = User::orderBy('name', 'asc')->get();
-        return view('admin.list', ['listUser' => $listUser]);
+	    $userList = User::orderBy('name', 'asc')->get();
+        return view('admins.list', ['userList' => $userList]);
 	}
 
     /**
@@ -41,7 +41,7 @@ class AdminController extends Controller
      */
     public function show(User $admin)
 	{
-		return view('admin.show', ['admin' => $admin]);
+		return view('admins.show', ['admin' => $admin]);
 	}
 
     /**
@@ -53,7 +53,7 @@ class AdminController extends Controller
           return redirect()->route('home')->with('error', "Vous n'avez pas le droit de modifier cet utilisateur.");
         }
 		$roles = Role::all();
-		return view('admin.edit', ['admin' => $admin, 'roles' => $roles]);
+		return view('admins.edit', ['admin' => $admin, 'roles' => $roles]);
 	}
 
     /**
