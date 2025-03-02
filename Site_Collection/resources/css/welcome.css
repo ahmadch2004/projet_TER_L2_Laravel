@@ -557,3 +557,133 @@ select {
 .half-width {
     width: 48%;
 }
+
+
+/* Collection */
+
+/* Conteneur général */
+.collections-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    padding: 40px 20px;
+}
+
+
+.collection-box {
+    width: 140px;
+    height: 140px;
+    border: 2px solid #333;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: transparent;
+    transition: background-color 0.3s ease-in-out, transform 0.2s ease-in-out;
+    cursor: pointer;
+    text-align: center;
+}
+
+
+.collection-box i {
+    font-size: 40px;
+    color: #333;
+}
+
+.collection-box p {
+    margin-top: 10px;
+    font-weight: bold;
+    color: #333;
+}
+
+.collection-box:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+    transform: scale(1.05);
+}
+
+/* Bouton "+" stylé */
+.add-collection {
+    border: 2px dashed #333;
+    background-color: transparent;
+    color: #333;
+}
+
+/* Bouton "+" stylé */
+.add-collection {
+    border: 2px dashed #333;
+    background-color: transparent;
+    color: #333;
+}
+
+/* Centrage du titre */
+.collections-title {
+    text-align: center;
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 30px;
+}
+
+/* pour l'instant c un truc on modif après */
+
+/* Conteneur principal */
+.collection-create-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 80vh;
+    background-color: #f4f7fa;
+}
+
+/* Carte contenant le formulaire */
+.collection-create-card {
+    width: 500px;
+    background: white;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Titre du formulaire */
+.collection-create-title {
+    font-size: 22px;
+    font-weight: bold;
+    color: #333;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+/* Bouton principal */
+.collection-create-btn-primary {
+    background-color: #007bff;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 6px;
+    font-size: 1rem;
+    transition: background-color 0.3s ease;
+    width: 100%;
+    color: white;
+    font-weight: bold;
+}
+
+.collection-create-btn-primary:hover {
+    background-color: #0056b3;
+}
+
+
+.collection-create-btn-secondary {
+    background-color: transparent;
+    border: 2px solid #007bff;
+    color: #007bff;
+    padding: 10px 15px;
+    border-radius: 5px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.collection-create-btn-secondary:hover {
+    background-color: #007bff;
+    color: white;
+}

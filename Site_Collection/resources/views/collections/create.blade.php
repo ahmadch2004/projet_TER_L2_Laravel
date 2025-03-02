@@ -1,9 +1,14 @@
 @extends('template')
 
-@section('title', 'Création de Collections')
+@section('title', 'Créer une Collection')
 
 @section('content')
+    <div class="collection-create-container">
+        <div class="collection-create-card">
+            <h2 class="collection-create-title">Créer une nouvelle collection</h2>
 
-<x-collection_form  :user="$user" :action="url('collection')" :return="route('collection.index')"/>
+            <x-collection_form :user="$user" :action="route('collection.store')" :return="route('collection.index')"/>
 
+        </div>
+    </div>
 @endsection
