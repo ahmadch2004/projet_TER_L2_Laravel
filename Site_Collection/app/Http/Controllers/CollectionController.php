@@ -31,20 +31,20 @@ class CollectionController extends Controller
      * Store a newly created resource in storage.
      */
     public function store(CollectionRequest $request)
-{
-    $data = $request->validated();
-    $data['user_id'] = auth()->id();
-    Collection::create($data);
+    {
+        $data = $request->validated();
+        $data['user_id'] = auth()->id();
+        Collection::create($data);
 
-    return redirect()->route('collection.index');
-}
+         return redirect()->route('collection.index');
+    }
 
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show(Collection $collection)
     {
-        //
+        return view('collections.show', ['collection' => $collection]);
     }
 
     /**

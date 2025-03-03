@@ -23,7 +23,7 @@ class Collection extends Model
         return $this->belongsTo(User::class, 'user_id');
     }
 
-	public function objets() : BelongsToMany {
-        return $this->belongsToMany(Objet::class);
+	public function objets(){
+        return $this->hasMany(Objet::class);
     }
 }

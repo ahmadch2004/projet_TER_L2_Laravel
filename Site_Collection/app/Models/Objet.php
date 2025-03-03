@@ -17,8 +17,13 @@ class Objet extends Model
         'statut_auth',
         'unicite',
         'collection_id',
-        'user_id',
     ];
+
+    protected $attributes = [
+        'statut_auth' => 0,
+        'unicite' => 0,
+    ];
+
 
 	public function collection(): BelongsTo
 	{

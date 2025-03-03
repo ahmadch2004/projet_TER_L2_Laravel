@@ -4,6 +4,8 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\AdminController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\CollectionController;
+use App\Http\Controllers\ObjetController;
+
 
 
 Route::get('/', function () {
@@ -15,8 +17,11 @@ Route::get('/', function () {
 	return view('welcome');
 })->name('home');
 
+Route::get('/collection/{collection}/objets', [ObjetController::class, 'index'])->name('objets.index');
+
 Route::resource('admin', AdminController::class)->missing(function() { return redirect('error'); });
 Route::resource('collection', CollectionController::class)->missing(function() { return redirect('error'); });
+Route::resource('collection.objet', ObjetController::class)->shallow();
 
 
 
