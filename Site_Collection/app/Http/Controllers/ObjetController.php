@@ -40,9 +40,9 @@ class ObjetController extends Controller
         $filename = uniqid() . '.' . $image->getClientOriginalExtension();
     
         if ($collection->visibilite) {
-            $path = $request->file('image')->store('private/images', 'public');
-        } else {
             $path = $request->file('image')->store('images', 'public');
+        } else {
+            $path = $request->file('image')->store('images', 'private');
         }
         
         $validatedData['image'] = $path;

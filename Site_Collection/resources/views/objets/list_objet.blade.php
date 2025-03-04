@@ -8,13 +8,12 @@
     <div class="objet-container">
         @foreach($objetList as $objet)
             <div class="polaroid">
-                <img src="{{ asset('storage/' . $objet->image) }}" alt="{{ $objet->nom_objet }}" class="objet-image">
+                @if($objet->collection->is_private && !auth()->check())
+                    <img src="{{ asset('images/locked-image.jpg') }}" alt="Image privée" class="objet-image">
+                @else
+                    <img src="{{ asset('storage/' . $objet->image) }}" alt="{{ $objet->nom_objet }}" class="objet-image">
+                @endif
                 <div class="polaroid-caption">
-                    @if($objet->collection->is_private && !auth()->check())
-                        <img src="{{ asset('images/locked-image.jpg') }}" alt="Image privée">
-                    @else
-                        <img src="{{ asset('storage/' . $objet->image) }}" alt="{{ $objet->nom_objet }}">
-                    @endif
                     <p>{{ $objet->nom_objet }}</p>
                     <p class="objet-description">{{ $objet->description_objet }}</p>
                 </div>
