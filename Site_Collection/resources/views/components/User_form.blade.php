@@ -2,41 +2,39 @@
     @csrf
     @method($method ?? 'POST')
 
-	<!-- Nom -->
-    <div class="mb-3">
-        <label for="name" class="form-label">Nom:</label>
-        <input type="text" class="form-control" id="name" name="name" value="{{ old('name', $user->name ?? '') }}">
-    </div>
-	
-	<!-- Prenom -->
-	<div class="mb-3">
-        <label for="f_name" class="form-label">Prénom:</label>
-        <input type="text" class="form-control" id="f_name" name="f_name" value="{{ old('f_name', $user->f_name ?? '') }}">
-    </div>
+	<div class="form-row">
+                        <div class="form-group half-width">
+                            <label for="name">Nom :</label>
+                            <input type="text" id="name" name="name" value="{{ old('name', $user->name) }}" required>
+                        </div>
 
-	<!-- Email -->
-    <div class="mb-3">
-        <label for="email" class="form-label">Email:</label>
-        <input type="email" class="form-control" id="email" name="email" value="{{ old('email', $user->email ?? '') }}">
-    </div>
-	
-	<!-- date de naissance -->
-	<div class="mb-3">
-        <label for="b_date" class="form-label">Date de naissance:</label>
-        <input type="date" class="form-control" id="b_date" name="b_date" value="{{ old('b_date', $user->b_date ?? '') }}">
-    </div>
-	
-	<!-- numéro de téléphone -->
-	<div class="mb-3">
-        <label for="ph_number" class="form-label">Numéro de téléphone:</label>
-        <input type="ph_number" class="form-control" id="ph_number" name="ph_number" value="{{ old('ph_number', $user->ph_number ?? '') }}">
-    </div>
-	
-	<!-- adresse -->
-	<div class="mb-3">
-        <label for="address" class="form-label">Adresse:</label>
-        <input type="address" class="form-control" id="address" name="address" value="{{ old('address', $user->address ?? '') }}">
-    </div>
+                        <div class="form-group half-width">
+                            <label for="firstname">Prénom :</label>
+                            <input type="text" id="firstname" name="f_name" value="{{ old('f_name', $user->f_name) }}" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email :</label>
+                        <input type="email" id="email" name="email" value="{{ old('email', $user->email) }}" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group half-width">
+                            <label for="birthdate">Date de naissance :</label>
+                            <input type="date" id="birthdate" name="b_date" value="{{ old('b_date', $user->b_date) }}" required>
+                        </div>
+
+                        <div class="form-group half-width">
+                            <label for="phone">Numéro de téléphone :</label>
+                            <input type="text" id="phone" name="ph_number" value="{{ old('ph_number', $user->ph_number) }}" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="address">Adresse :</label>
+                        <textarea id="address" name="address" required>{{ old('address', $user->address) }}</textarea>
+                    </div>
 
 	<!-- Role -->
     <div class="mb-3">
