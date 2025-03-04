@@ -5,7 +5,7 @@
 @section('content')
     <div class="user-management">
         <h1>Liste des Collections</h1>
-        <a href="{{ route('home') }}" class="btn btn-secondary mb-3">Accueil</a>
+        <a href="{{ route('collection.index', ['filter' => 'public']) }}" class="btn btn-primary">Collections Publiques</a>
 
         <div class="collections-container">
             <a href="{{ route('collection.create') }}" class="collection-box add-collection">

@@ -12,11 +12,21 @@ class CollectionController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
-    {
-       $collectionList = Collection::orderby('nom_collection','asc')->get();
-       return view('collections.list',['collectionList' => $collectionList]);
+    public function index($filter = null)
+{
+    // Si le filtre est "public", on récupère uniquement les collections publiques
+    if ($filter == 'public') {
+        $collectionList = Collection::where('visibilite', true)->orderby('nom_collection', 'asc')->get();
+
+        return view('admin.index');
+    } else {
+        $collectionList = Collection::orderby('nom_collection', 'asc')->get();
+
+        return view('collections.list', ['collectionList' => $collectionList]);
     }
+}
+
+
 
     /**
      * Show the form for creating a new resource.
