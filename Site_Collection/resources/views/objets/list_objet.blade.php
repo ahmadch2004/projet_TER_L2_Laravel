@@ -3,8 +3,8 @@
 @section('title', "Objets de : " . $collection->nom_collection)
 
 @section('content')
-    <h1>Objets de la collection : {{ $collection->nom_collection }}</h1>
-    
+    <h1>Titre de la collection : {{ $collection->nom_collection }}</h1>
+
     <a href="{{ route('collection.index') }}" class="btn btn-secondary mb-3">Retour aux collections</a>
     <a href="{{ route('collection.objet.create', ['collection' => $collection->id]) }}" class="btn btn-success">
         Ajouter un Objet
@@ -16,6 +16,7 @@
             <img src="{{ asset('storage/' . $objet->image) }}" alt="{{ $objet->nom_objet }}" style="width: 100%; height: auto; border-radius: 8px;">
 
                 <p>{{ $objet->nom_objet }}</p>
+                <p>{{ asset('storage/' . $objet->image) }}</p>
             </div>
         @endforeach
     </div>
