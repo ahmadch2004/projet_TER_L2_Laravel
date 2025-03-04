@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Support\Facades\Storage;
 use App\Http\Requests\ObjetRequest;
 use Illuminate\Http\Request;
 use App\Models\Collection;
@@ -36,81 +37,65 @@ class ObjetController extends Controller
     {
         $validatedData = $request->validated();
 
-    // Récupère l'image téléchargée
         $image = $request->file('image');
         $filename = uniqid() . '.' . $image->getClientOriginalExtension();
-
-    // Stocker l'image dans le répertoire privé
         $path = $image->storeAs('images', $filename, 'private');
-
-    // Enregistrer les informations de l'image et de l'objet
         $validatedData['image'] = $path;
         $validatedData['collection_id'] = $collection->id;
         $validatedData['visibilite'] = $request->has('visibilite');
 
         Objet::create($validatedData);
 
-        return redirect()->route('collection.objet.index', $collection)->with('success', 'Objet ajouté avec succès.');
+        return redirect()->route('collection.objet.index', $collection->id);
     }
-
-
-    
 
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show(Collection $collection, Objet $objet)
     {
-        //
+        return view('objets.show', ['collection' => $collection, 'objet' => $objet]);
     }
 
     public function showImage($filename)
     {
-        // Vérifier si le fichier existe dans le répertoire privé
         $imagePath = storage_path('app/private/images/' . $filename);
     
-        // Retourner l'image via une réponse HTTP
         return response()->file($imagePath);
     }
-
-
 
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
+    public function edit(Collection $collection, Objet $objet)
     {
-        //
+        return view('objets.edit', ['collection' => $collection, 'objet' => $objet]);
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(ObjetRequest $request, Collection $collection, Objet $objet)
     {
-        //
-    }
-
-    /**
-     * Update the visibility of an object.
-     */
-    public function updateVisibility(Objet $objet)
-    {
-        if (auth()->id() !== $objet->collection->user_id) {
-            abort(403);
-        }
-
-        $objet->is_public = !$objet->is_public;
-        $objet->save();
-
-        return back();
+        $request->validated();
+        $objet->update($request->except('image'));
+        return redirect()->route('collection.objet.index', $collection->id);
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(Collection $collection, Objet $objet)
     {
-        //
-    }
+        $imagePath = storage_path('app/private/' . $objet->image);
+        
+        if (file_exists($imagePath)) {
+            unlink($imagePath);
+        }
+    $objet->delete();
+
+    return redirect()->route('collection.objet.index', $collection->id);
+}
+
+    
 }

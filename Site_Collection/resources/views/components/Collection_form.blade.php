@@ -5,9 +5,9 @@
     <!-- Nom Collection -->
     <div class="mb-3">
         <label for="nom_collection" class="form-label">Nom de la collection:</label>
-        <input type="text" class="form-control" id="nom_collection" name="nom_collection" value="{{ old('nom_collection', $collection->nom_collection ?? '') }}">
+        <input type="text" class="form-control" id="nom_collection" name="nom_collection" value="{{ old('nom_collection', $collection->nom_collection ?? '') }}"required>
     </div>
-    
+
 
     <div class="d-flex justify-content-between">
         <button type="submit" class="btn btn-primary">Sauvegarder les modifications</button>
@@ -16,4 +16,3 @@
         </a>
     </div>
 </form>
-

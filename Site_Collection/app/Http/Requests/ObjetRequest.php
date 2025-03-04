@@ -24,7 +24,7 @@ class ObjetRequest extends FormRequest
         return [
             'nom_objet' => ['required', 'max:30'],
             'description_objet' => ['required', 'max:200'],
-            'image' => ['required', 'image', 'mimes:jpeg,png,jpg,gif', 'max:2048'],
+            'image' => ['nullable', 'image', 'mimes:jpeg,png,jpg,gif', 'max:2048'], // mais obligatoire dans x_form(edit/create)
             'statut_auth' => ['nullable', 'boolean'],
             'unicite' => ['nullable', 'boolean'],
         ];

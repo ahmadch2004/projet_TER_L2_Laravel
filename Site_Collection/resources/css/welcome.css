@@ -5,12 +5,15 @@
     margin-right: 20px;
 }
 
+
 /* general */
+
 
 html, body {
     height: 100%;
     margin: 0;
 }
+
 
 body {
     display: flex;
@@ -21,13 +24,16 @@ body {
     color: #333;
 }
 
+
 main {
     flex: 1;
 }
 
+
 a {
     text-decoration: none;
 }
+
 
 /* Navigation */
 header {
@@ -39,6 +45,7 @@ header {
     z-index: 10;
 }
 
+
 header nav ul {
     display: flex;
     justify-content: center;
@@ -46,9 +53,11 @@ header nav ul {
     padding: 0;
 }
 
+
 header nav ul li {
     margin: 0 20px;
 }
+
 
 header nav ul li a {
     font-size: 16px;
@@ -57,9 +66,11 @@ header nav ul li a {
     transition: color 0.3s;
 }
 
+
 header nav ul li a:hover {
     color: #00c1d4;
 }
+
 
 header .btn {
     padding: 10px 20px;
@@ -67,6 +78,7 @@ header .btn {
     font-weight: 600;
     font-size: 14px;
 }
+
 
 /* Hero  */
 .hero {
@@ -81,16 +93,19 @@ header .btn {
     height: 60vh;
 }
 
+
 .hero h1 {
     font-size: 3.5rem;
     margin-bottom: 20px;
     font-weight: 700;
 }
 
+
 .hero p {
     font-size: 1.5rem;
     margin-bottom: 40px;
 }
+
 
 .cta-buttons .btn {
     margin: 10px;
@@ -102,13 +117,16 @@ header .btn {
     transition: background-color 0.3s;
 }
 
+
 .cta-buttons .btn-primary {
     background-color: #00c1d4;
 }
 
+
 .cta-buttons .btn-primary:hover {
     background-color: #028b96;
 }
+
 
 .cta-buttons .btn-secondary {
     background-color: transparent;
@@ -116,10 +134,12 @@ header .btn {
     color: #00c1d4;
 }
 
+
 .cta-buttons .btn-secondary:hover {
     background-color: #00c1d4;
     color: white;
 }
+
 
 /* Features  */
 .features {
@@ -136,10 +156,12 @@ header .btn {
     margin-bottom: 40px;
 }
 
+
 .features h2 {
     font-size: 2rem;
     margin-bottom: 20px;
 }
+
 
 .feature-item h3 {
     font-size: 1.8rem;
@@ -147,10 +169,12 @@ header .btn {
     font-weight: 600;
 }
 
+
 .feature-item p {
     font-size: 1rem;
     color: #555;
 }
+
 
 .features p {
     font-size: 1.2rem;
@@ -160,10 +184,12 @@ header .btn {
     text-align: center;
 }
 
+
 .container {
     flex: 1;
     padding: 20px;
 }
+
 
 /* Footer */
 footer {
@@ -175,14 +201,17 @@ footer {
     margin-top: auto;
 }
 
+
 footer a {
     color: #00c1d4;
     font-size: 14px;
 }
 
+
 footer a:hover {
     text-decoration: underline;
 }
+
 
 /* tableau */
 .user-management {
@@ -192,6 +221,7 @@ footer a:hover {
     padding: 20px;
 }
 
+
 .user-management h1 {
     font-size: 2.5rem;
     color: #007bff;
@@ -199,6 +229,8 @@ footer a:hover {
     text-align: center;
     font-weight: bold;
 }
+
+
 
 
 table {
@@ -213,6 +245,8 @@ table {
 }
 
 
+
+
 table th {
     background-color: #007bff;
     color: white;
@@ -223,6 +257,8 @@ table th {
     border-bottom: 2px solid #0056b3;
     position: relative;
 }
+
+
 
 
 table th:not(:last-child)::after {
@@ -236,6 +272,7 @@ table th:not(:last-child)::after {
     background-color: rgba(255, 255, 255, 0.3);
 }
 
+
 table td {
     background-color: #ffffff;
     color: #333;
@@ -245,26 +282,32 @@ table td {
     text-align: center;
 }
 
+
 table tr:hover {
     background-color: #f4f7fa;
     transition: background-color 0.3s ease;
 }
 
+
 table tr:first-child th:first-child {
     border-top-left-radius: 10px;
 }
+
 
 table tr:first-child th:last-child {
     border-top-right-radius: 10px;
 }
 
+
 table tr:last-child td:first-child {
     border-bottom-left-radius: 10px;
 }
 
+
 table tr:last-child td:last-child {
     border-bottom-right-radius: 10px;
 }
+
 
 /*  boutons d'action dans le tableau */
 table .btn {
@@ -275,15 +318,18 @@ table .btn {
     transition: background-color 0.3s ease;
 }
 
+
 table .btn-info {
     background-color: #00c1d4;
     border: none;
     color: white;
 }
 
+
 table .btn-info:hover {
     background-color: #028b96;
 }
+
 
 table .btn-warning {
     background-color: #ffc107;
@@ -291,9 +337,11 @@ table .btn-warning {
     color: white;
 }
 
+
 table .btn-warning:hover {
     background-color: #e0a800;
 }
+
 
 table .btn-danger {
     background-color: #dc3545;
@@ -301,9 +349,12 @@ table .btn-danger {
     color: white;
 }
 
+
 table .btn-danger:hover {
     background-color: #c82333;
 }
+
+
 
 
 .actions-container {
@@ -312,6 +363,7 @@ table .btn-danger:hover {
     align-items: center;
     gap: 8px;
 }
+
 
 .actions-container .btn {
     display: flex;
@@ -323,15 +375,18 @@ table .btn-danger:hover {
     transition: background-color 0.3s ease;
 }
 
+
 .actions-container .btn-info {
     background-color: #00c1d4;
     border: none;
     color: white;
 }
 
+
 .actions-container .btn-info:hover {
     background-color: #028b96;
 }
+
 
 .actions-container .btn-warning {
     background-color: #ffc107;
@@ -339,9 +394,11 @@ table .btn-danger:hover {
     color: white;
 }
 
+
 .actions-container .btn-warning:hover {
     background-color: #e0a800;
 }
+
 
 .actions-container .btn-danger {
     background-color: #dc3545;
@@ -349,9 +406,11 @@ table .btn-danger:hover {
     color: white;
 }
 
+
 .actions-container .btn-danger:hover {
     background-color: #c82333;
 }
+
 
 /* page show */
 .user-details {
@@ -360,6 +419,7 @@ table .btn-danger:hover {
     padding: 20px;
 }
 
+
 .user-details .card {
     border: none;
     border-radius: 10px;
@@ -367,6 +427,7 @@ table .btn-danger:hover {
     margin: 0 auto;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
 }
+
 
 .user-details .card-header {
     background-color: #007bff;
@@ -377,9 +438,11 @@ table .btn-danger:hover {
     font-weight: bold;
 }
 
+
 .user-details .card-body {
     padding: 20px;
 }
+
 
 .user-details .card-body h5 {
     display: inline;
@@ -389,6 +452,7 @@ table .btn-danger:hover {
     margin-bottom: 10px;
 }
 
+
 .user-details .card-body p {
     display: inline;
     margin-left: 10px;
@@ -397,6 +461,7 @@ table .btn-danger:hover {
     margin-bottom: 20px;
 }
 
+
 .user-details .badge {
     color: white;
     font-size: 0.9rem;
@@ -404,13 +469,16 @@ table .btn-danger:hover {
     border-radius: 20px;
 }
 
+
 .user-details .badge.bg-success {
     background-color: #d31336 !important;
 }
 
+
 .user-details .badge.bg-secondary {
     background-color: #19ba91 !important;
 }
+
 
 .user-details .card-footer {
     background-color: #f8f9fa;
@@ -419,6 +487,7 @@ table .btn-danger:hover {
     padding: 15px 20px;
     text-align: right;
 }
+
 
 .user-details .btn-primary {
     background-color: #007bff;
@@ -429,9 +498,12 @@ table .btn-danger:hover {
     transition: background-color 0.3s ease;
 }
 
+
 .user-details .btn-primary:hover {
     background-color: #32bbe0;
 }
+
+
 
 
 /* Styles  page d'erreur */
@@ -444,6 +516,7 @@ table .btn-danger:hover {
     background-color: #f4f7fa;
 }
 
+
 .error-content {
     text-align: center;
     max-width: 600px;
@@ -453,17 +526,20 @@ table .btn-danger:hover {
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
 }
 
+
 .error-content h1 {
     font-size: 2.5rem;
     color: #007bff;
     margin-bottom: 20px;
 }
 
+
 .error-content p {
     font-size: 1.2rem;
     color: #333;
     margin-bottom: 30px;
 }
+
 
 .error-content .btn-primary {
     background-color: #00c1d4;
@@ -477,9 +553,13 @@ table .btn-danger:hover {
     text-decoration: none;
 }
 
+
 .error-content .btn-primary:hover {
     background-color: #028b96;
 }
+
+
+
 
 
 
@@ -488,6 +568,7 @@ table .btn-danger:hover {
     margin-bottom: 20px;
 }
 
+
 label {
     font-size: 1rem;
     font-weight: bold;
@@ -495,6 +576,7 @@ label {
     display: block;
     margin-bottom: 8px;
 }
+
 
 input[type="text"],
 input[type="email"],
@@ -511,6 +593,7 @@ textarea {
     transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
+
 input:focus,
 select:focus,
 textarea:focus {
@@ -519,6 +602,7 @@ textarea:focus {
     outline: none;
 }
 
+
 textarea {
     resize: vertical;
     min-height: 100px;
@@ -526,12 +610,15 @@ textarea {
     border: 2px solid #ccc !important;
 }
 
+
 select {
     appearance: none !important;
     background-color: white !important;
     cursor: pointer !important;
     border-radius: 8px !important;
 }
+
+
 
 
 .btn-primary {
@@ -544,9 +631,11 @@ select {
     transition: background-color 0.3s ease;
 }
 
+
 .btn-primary:hover {
     background-color: #0056b3;
 }
+
 
 .form-row {
     display: flex;
@@ -554,12 +643,16 @@ select {
     gap: 20px;
 }
 
+
 .half-width {
     width: 48%;
 }
 
 
+
+
 /* Collection */
+
 
 /* Conteneur général */
 .collections-container {
@@ -569,6 +662,8 @@ select {
     justify-content: center;
     padding: 40px 20px;
 }
+
+
 
 
 .collection-box {
@@ -587,10 +682,13 @@ select {
 }
 
 
+
+
 .collection-box i {
     font-size: 40px;
     color: #333;
 }
+
 
 .collection-box p {
     margin-top: 10px;
@@ -598,17 +696,12 @@ select {
     color: #333;
 }
 
+
 .collection-box:hover {
     background-color: rgba(0, 0, 0, 0.05);
     transform: scale(1.05);
 }
 
-/* Bouton "+" stylé */
-.add-collection {
-    border: 2px dashed #333;
-    background-color: transparent;
-    color: #333;
-}
 
 /* Bouton "+" stylé */
 .add-collection {
@@ -616,6 +709,15 @@ select {
     background-color: transparent;
     color: #333;
 }
+
+
+/* Bouton "+" stylé */
+.add-collection {
+    border: 2px dashed #333;
+    background-color: transparent;
+    color: #333;
+}
+
 
 /* Centrage du titre */
 .collections-title {
@@ -625,7 +727,11 @@ select {
     margin-bottom: 30px;
 }
 
-/* pour l'instant c un truc on modif après */
+
+
+
+/* Formulaire ajout objet mais chelou */
+
 
 /* Conteneur principal */
 .collection-create-container {
@@ -636,6 +742,7 @@ select {
     background-color: #f4f7fa;
 }
 
+
 /* Carte contenant le formulaire */
 .collection-create-card {
     width: 500px;
@@ -645,6 +752,7 @@ select {
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
 }
 
+
 /* Titre du formulaire */
 .collection-create-title {
     font-size: 22px;
@@ -653,6 +761,7 @@ select {
     text-align: center;
     margin-bottom: 15px;
 }
+
 
 /* Bouton principal */
 .collection-create-btn-primary {
@@ -667,9 +776,12 @@ select {
     font-weight: bold;
 }
 
+
 .collection-create-btn-primary:hover {
     background-color: #0056b3;
 }
+
+
 
 
 .collection-create-btn-secondary {
@@ -683,10 +795,13 @@ select {
     transition: all 0.3s ease;
 }
 
+
 .collection-create-btn-secondary:hover {
     background-color: #007bff;
     color: white;
 }
+
+
 
 
 /* pour l'affichage d'objet */
@@ -698,12 +813,14 @@ select {
     margin-bottom: 20px;
 }
 
+
 .objet-container {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     gap: 20px;
 }
+
 
 .polaroid {
     width: 200px;
@@ -717,9 +834,11 @@ select {
     flex-direction: column;
     align-items: center;
 
+
     &:hover {
         transform: scale(1.05);
     }
+
 
     .objet-image {
         width: 100%;
@@ -729,10 +848,12 @@ select {
         border-bottom: 4px solid #ddd;
     }
 
+
     .polaroid-caption {
         padding: 10px 5px;
         width: 100%;
     }
+
 
     .objet-nom {
         font-weight: bold;
@@ -743,6 +864,7 @@ select {
         overflow: hidden;
         text-overflow: ellipsis;
     }
+
 
     .objet-description {
         font-size: 14px;
@@ -756,6 +878,7 @@ select {
     }
 }
 
+
 /* Boutons en bas */
 .collection-actions {
     display: flex;
@@ -763,9 +886,76 @@ select {
     gap: 15px;
     margin-top: 30px;
 
+
     .btn {
         padding: 10px 15px;
         font-size: 16px;
         font-weight: bold;
     }
 }
+
+
+
+
+/* pop up nouvelle collection */
+
+
+/* Styles pour le fond du pop-up */
+.popup-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+
+/* Fenêtre du formulaire */
+.popup {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    width: 350px;
+    text-align: center;
+}
+
+
+/* Titre du pop-up */
+.collection-create-title {
+    font-size: 22px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 15px;
+}
+
+
+.collection-create-btn-secondary {
+    margin: 15px auto 0;
+    background-color: transparent;
+    border: 2px solid #ff0000;
+    color: #ff0000;
+    padding: 6px 12px;
+    border-radius: 5px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    display: block;
+    text-align: center;
+    width: fit-content;
+}
+
+
+/* Effet au survol */
+.collection-create-btn-secondary:hover {
+    background-color: #ff0000;
+    color: white;
+}
+
+
+

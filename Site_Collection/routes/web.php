@@ -19,21 +19,18 @@ Route::get('/', function () {
 
 Route::get('image/{filename}', [ObjetController::class, 'showImage'])
      ->name('image.show')
-     ->middleware('auth'); // Middleware pour vérifier que l'utilisateur est authentifié
+     ->middleware('auth');
 
      
 // route pour visibiliter "en temps reel"
-Route::patch('/objet/{objet}/visibility', [ObjetController::class, 'updateVisibility'])
-    ->middleware('auth')
-    ->name('objet.update_visibility');
+Route::patch('/collection/{collection}/visibility', [CollectionController::class, 'updateVisibility'])
+    ->name('collection.updateVisibility')
+    ->middleware('auth');
 
 
 Route::resource('admin', AdminController::class)->missing(function() { return redirect('error'); });
 Route::resource('collection', CollectionController::class)->missing(function() { return redirect('error'); });
-Route::resource('collection.objet', ObjetController::class)->shallow();
-
-
-
+Route::resource('collection.objet', ObjetController::class);
 
 
 Route::get('/dashboard', function () {

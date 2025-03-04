@@ -12,21 +12,16 @@ class CollectionController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index($filter = null)
-{
-    // Si le filtre est "public", on récupère uniquement les collections publiques
-    if ($filter == 'public') {
-        $collectionList = Collection::where('visibilite', true)->orderby('nom_collection', 'asc')->get();
-
-        return view('admin.index');
-    } else {
-        $collectionList = Collection::orderby('nom_collection', 'asc')->get();
+    public function index(Request $request)
+    {
+        if ($request->get('filter') === 'public') {
+            $collectionList = Collection::where('visibilite', true)->orderby('nom_collection', 'asc')->get();
+        } else {
+            $collectionList = Collection::where('user_id', auth()->id())->orderby('nom_collection', 'asc')->get();
+        }
 
         return view('collections.list', ['collectionList' => $collectionList]);
     }
-}
-
-
 
     /**
      * Show the form for creating a new resource.
@@ -34,7 +29,7 @@ class CollectionController extends Controller
     public function create()
     {
         $user = auth()->id();
-        return view('collections.create',['user' => $user,]);
+        return view('collections.create',['user' => $user,'collection' => $collection]);
     }
 
     /**
@@ -60,25 +55,54 @@ class CollectionController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
+    public function edit(Collection $collection)
     {
-        //
+        $user = auth()->id();
+		return view('collections.edit', ['collection' => $collection, 'user' => $user]);
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(CollectionRequest $request, string $id)
+    public function update(CollectionRequest $request, Collection $collection)
     {
         $request->validated();
-        return redirect()->route('collections.index');
+        $collection->update($request->input());
+        return redirect()->route('collection.index');
     }
+
+    /**
+     * Update the visibility of an object.
+     */
+    public function updateVisibility(Collection $collection)
+    {
+        if (auth()->id() !== $collection->user_id) {
+            abort(403);
+        }
+
+        $collection->visibilite = !$collection->visibilite;
+        $collection->save();
+
+        return back();
+    }
+
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(Collection $collection)
     {
-        //
+        foreach ($collection->objets as $objet) {
+            $imagePath = storage_path('app/private/' . $objet->image);
+            if (file_exists($imagePath)) {
+                unlink($imagePath);
+            }
+        }
+
+        $collection->objets()->delete();
+        $collection->delete();
+
+        return redirect()->route('collection.index');
     }
+
 }
