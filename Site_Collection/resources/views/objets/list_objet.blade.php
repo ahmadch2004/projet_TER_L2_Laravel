@@ -8,11 +8,7 @@
     <div class="objet-container">
         @foreach($objetList as $objet)
             <div class="polaroid">
-                @if($objet->collection->is_private && !auth()->check())
-                    <img src="{{ asset('images/locked-image.jpg') }}" alt="Image privée" class="objet-image">
-                @else
-                    <img src="{{ asset('storage/' . $objet->image) }}" alt="{{ $objet->nom_objet }}" class="objet-image">
-                @endif
+                <img src="{{ route('image.show', ['filename' => basename($objet->image)]) }}" alt="{{ $objet->nom_objet }}" class="objet-image">
                 <div class="polaroid-caption">
                     <p>{{ $objet->nom_objet }}</p>
                     <p class="objet-description">{{ $objet->description_objet }}</p>

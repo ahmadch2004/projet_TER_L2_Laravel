@@ -7,7 +7,6 @@ use App\Http\Controllers\CollectionController;
 use App\Http\Controllers\ObjetController;
 
 
-
 Route::get('/', function () {
     if (Auth::check()) 
     {
@@ -17,17 +16,17 @@ Route::get('/', function () {
 	return view('welcome');
 })->name('home');
 
-Route::get('/collection/{collection}/objets', [ObjetController::class, 'index'])->name('objets.index');
 
-//route pour voir image (public privée)
-Route::get('/private-image/{filename}', [ObjetController::class, 'showImage'])
-    ->middleware('auth')
-    ->name('objet.show_image');
+Route::get('image/{filename}', [ObjetController::class, 'showImage'])
+     ->name('image.show')
+     ->middleware('auth'); // Middleware pour vérifier que l'utilisateur est authentifié
 
+     
 // route pour visibiliter "en temps reel"
 Route::patch('/objet/{objet}/visibility', [ObjetController::class, 'updateVisibility'])
     ->middleware('auth')
     ->name('objet.update_visibility');
+
 
 Route::resource('admin', AdminController::class)->missing(function() { return redirect('error'); });
 Route::resource('collection', CollectionController::class)->missing(function() { return redirect('error'); });
