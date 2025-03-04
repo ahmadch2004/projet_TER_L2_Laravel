@@ -10,7 +10,16 @@
             </div>
             <div class="card-body">
 
-				<!-- Nom -->
+			    <!-- Statut Authentification -->
+                <div class="mb-3">
+                    <h5> @if($objet->statut_auth == 1)
+                            Authentifié
+                        @else
+                            Non authentifié
+                        @endif </h5>
+                </div>
+
+                <!-- Nom -->
                 <div class="mb-3">
                     <h5>Nom :</h5>
                     <p>{{ $objet->nom_objet }}</p>
