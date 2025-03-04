@@ -687,3 +687,85 @@ select {
     background-color: #007bff;
     color: white;
 }
+
+
+/* pour l'affichage d'objet */
+.collection-title {
+    text-align: center;
+    font-size: 28px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.objet-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.polaroid {
+    width: 200px;
+    background: white;
+    padding: 12px;
+    border-radius: 5px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    transition: transform 0.3s ease-in-out;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    &:hover {
+        transform: scale(1.05);
+    }
+
+    .objet-image {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+        border-radius: 5px;
+        border-bottom: 4px solid #ddd;
+    }
+
+    .polaroid-caption {
+        padding: 10px 5px;
+        width: 100%;
+    }
+
+    .objet-nom {
+        font-weight: bold;
+        font-size: 18px;
+        color: #333;
+        max-width: 100%;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .objet-description {
+        font-size: 14px;
+        color: #555;
+        max-height: 50px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+    }
+}
+
+/* Boutons en bas */
+.collection-actions {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 30px;
+
+    .btn {
+        padding: 10px 15px;
+        font-size: 16px;
+        font-weight: bold;
+    }
+}
