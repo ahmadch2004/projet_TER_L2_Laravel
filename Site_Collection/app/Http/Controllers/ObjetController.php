@@ -33,21 +33,30 @@ class ObjetController extends Controller
      * Store a newly created resource in storage.
      */
     public function store(ObjetRequest $request, Collection $collection)
-{
-    $validatedData = $request->validated();
+    {
+        $validatedData = $request->validated();
 
-    // Récupère l'image
-    $image = $request->file('image');
-    $filename = uniqid() . '.' . $image->getClientOriginalExtension();
+        $image = $request->file('image');
+        $filename = uniqid() . '.' . $image->getClientOriginalExtension();
     
-    // Modifie ici le chemin de stockage
-    $validatedData['image'] = $image->storeAs('images', $filename, 'public'); // Utilise 'public' comme disque
-    $validatedData['collection_id'] = $collection->id;
+        if ($collection->visibilite) {
+            $path = $request->file('image')->store('private/images', 'public');
+        } else {
+            $path = $request->file('image')->store('images', 'public');
+        }
+        
+        $validatedData['image'] = $path;
+        $validatedData['collection_id'] = $collection->id;
+        $validatedData['visibilite'] = $request->has('visibilite');
 
-    Objet::create($validatedData);
+        Objet::create($validatedData);
 
-    return redirect()->route('objets.index', $collection)->with('success', 'Objet ajouté avec succès.');
-}
+    
+
+        return redirect()->route('objets.index', $collection)->with('success', 'Objet ajouté avec succès.');
+    }
+
+    
 
     /**
      * Display the specified resource.
@@ -71,6 +80,21 @@ class ObjetController extends Controller
     public function update(Request $request, string $id)
     {
         //
+    }
+
+    /**
+     * Update the visibility of an object.
+     */
+    public function updateVisibility(Objet $objet)
+    {
+        if (auth()->id() !== $objet->collection->user_id) {
+            abort(403);
+        }
+
+        $objet->is_public = !$objet->is_public;
+        $objet->save();
+
+        return back();
     }
 
     /**

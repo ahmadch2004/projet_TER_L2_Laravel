@@ -13,10 +13,12 @@
     <div style="display: flex; flex-wrap: wrap; gap: 20px; margin-top: 20px;">
         @foreach($objetList as $objet)
             <div style="text-align: center; width: 150px;">
-            <img src="{{ asset('storage/' . $objet->image) }}" alt="{{ $objet->nom_objet }}" style="width: 100%; height: auto; border-radius: 8px;">
-
+            @if($objet->collection->is_private && !auth()->check())
+                <img src="{{ asset('images/locked-image.jpg') }}" alt="Image privée">
+            @else
+                <img src="{{ asset('storage/' . $objet->image) }}" alt="{{ $objet->nom_objet }}">
+            @endif
                 <p>{{ $objet->nom_objet }}</p>
-                <p>{{ asset('storage/' . $objet->image) }}</p>
             </div>
         @endforeach
     </div>

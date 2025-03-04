@@ -23,7 +23,7 @@ class ObjetRequest extends FormRequest
     {
         return [
             'nom_objet' => ['required', 'max:30'],
-            'description_objet' => ['required', 'max:250'],
+            'description_objet' => ['required', 'max:200'],
             'image' => ['required', 'image', 'mimes:jpeg,png,jpg,gif', 'max:2048'],
             'statut_auth' => ['nullable', 'boolean'],
             'unicite' => ['nullable', 'boolean'],
@@ -37,7 +37,7 @@ class ObjetRequest extends FormRequest
             'nom_objet.max' => 'Le nom de l\'objet ne peut pas dépasser 30 caractères.',
 
             'description_objet.required' => 'La description de l\'objet est requise.',
-            'description_objet.max' => 'La description de l\'objet ne peut pas dépasser 1000 caractères.',
+            'description_objet.max' => 'La description de l\'objet ne peut pas dépasser 200 caractères.',
 
             'image.image' => 'Le fichier téléchargé doit être une image.',
             'image.mimes' => 'L\'image doit être de type jpeg, png, jpg ou gif.',

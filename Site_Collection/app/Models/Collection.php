@@ -19,6 +19,10 @@ class Collection extends Model
 		'user_id',
     ];
 
+    protected $attributes = [
+        'visibilite' => 0,
+    ];
+
 	public function utilisateur(){
         return $this->belongsTo(User::class, 'user_id');
     }
