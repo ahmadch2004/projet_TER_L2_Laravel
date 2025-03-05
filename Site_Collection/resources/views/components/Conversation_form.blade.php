@@ -13,7 +13,5 @@
         <a href="{{ route('admin.index') }}" class="btn btn-secondary">
             <i class="bi bi-arrow-left"></i> Retour à la liste
         </a>
-
-        
     </div>
 </form>
