@@ -20,6 +20,9 @@
                 </li>
                 <li><a href="{{ url('/') }}">Accueil</a></li>
                 <li>
+                    <a href="{{ route('conversation.index') }}" class="btn">Mes Conversations</a>
+                </li>
+                <li>
                     <a href="{{ route('logout') }}" onclick="event.preventDefault(); document.getElementById('logout-form').submit();" class="btn">
                         Déconnexion
                     </a>

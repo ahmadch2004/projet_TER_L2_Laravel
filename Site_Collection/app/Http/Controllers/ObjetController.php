@@ -9,8 +9,6 @@ use App\Models\Collection;
 use App\Models\Objet;
 
 
-
-
 class ObjetController extends Controller
 {
     /**
@@ -39,8 +37,7 @@ class ObjetController extends Controller
 
         $image = $request->file('image');
         $filename = uniqid() . '.' . $image->getClientOriginalExtension();
-        $path = $image->storeAs('images', $filename, 'private');
-        $validatedData['image'] = $path;
+        $validatedData['image'] = $image->storeAs('images', $filename, 'private');
         $validatedData['collection_id'] = $collection->id;
         $validatedData['visibilite'] = $request->has('visibilite');
 
@@ -58,10 +55,8 @@ class ObjetController extends Controller
     }
 
     public function showImage($filename)
-    {
-        $imagePath = storage_path('app/private/images/' . $filename);
-    
-        return response()->file($imagePath);
+    {    
+        return response()->file(storage_path('app/private/images/' . $filename));
     }
 
     /**
@@ -77,7 +72,11 @@ class ObjetController extends Controller
      */
     public function update(ObjetRequest $request, Collection $collection, Objet $objet)
     {
-        $request->validated();
+        if (auth()->user()->can('valid objet')) {
+            $objet->statut_auth = 1;
+            $objet->save();
+        }
+
         $objet->update($request->except('image'));
         return redirect()->route('collection.objet.index', $collection->id);
     }
@@ -86,16 +85,13 @@ class ObjetController extends Controller
      * Remove the specified resource from storage.
      */
     public function destroy(Collection $collection, Objet $objet)
-    {
-        $imagePath = storage_path('app/private/' . $objet->image);
-        
-        if (file_exists($imagePath)) {
+    {        
+        if (file_exists($imagePath = storage_path('app/private/' . $objet->image))) {
             unlink($imagePath);
         }
     $objet->delete();
 
     return redirect()->route('collection.objet.index', $collection->id);
-}
-
+    }
     
 }

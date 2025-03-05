@@ -13,19 +13,22 @@ class Message extends Model
     protected $fillable = [
         'user_id',
         'conversation_id',
-        'contenu',
+        'message',
         'lu',
-        //'envoye_a',
     ];
 
-    public function utilisateur(): BelongsTo
+    protected $attributes = [
+        'lu' => 0,
+    ];
+
+    public function user(): BelongsTo
     {
-        return $this->belongsTo(User::class, 'user_id');
+        return $this->belongsTo(User::class);
     }
 
 
     public function conversation(): BelongsTo
     {
-        return $this->belongsTo(Conversation::class, 'conversation_id');
+        return $this->belongsTo(Conversation::class);
     }
 }

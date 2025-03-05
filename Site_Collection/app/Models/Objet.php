@@ -27,7 +27,7 @@ class Objet extends Model
 
 	public function collection(): BelongsTo
 	{
-		return $this->belongsTo(Collection::class, 'collection_id');
+		return $this->belongsTo(Collection::class);
 	}
 
 }

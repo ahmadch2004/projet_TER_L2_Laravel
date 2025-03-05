@@ -16,6 +16,16 @@
                         </div>
                     </div>
                 @endcan
+                @can('valid objet')
+                    <div class="container d-flex justify-content-center">
+                        <div class="cta-buttons">
+                            <a href="{{ route('collection.index', ['filter' => 'public']) }}" class="btn btn-primary">
+                                <i class="fas fa-users"></i> Expertise des Collections 
+                            </a>
+                        </div>
+                    </div>
+                @endcan
+                @if(!auth()->user()->hasRole('expert'))
                 <div class="container d-flex justify-content-center">
                     <div class="cta-buttons">
                         <a href="{{ route('collection.index') }}" class="btn btn-primary">
@@ -23,6 +33,7 @@
                         </a>
                     </div>
                 </div>
+                @endif
             </div>
         </section>
         <section class="features">

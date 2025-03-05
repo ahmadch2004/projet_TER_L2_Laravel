@@ -2,8 +2,9 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use App\Http\Requests\CollectionRequest;
+use Illuminate\Support\Facades\Gate;
+use Illuminate\Http\Request;
 use App\Models\Collection;
 use App\Models\User;
 
@@ -15,13 +16,25 @@ class CollectionController extends Controller
     public function index(Request $request)
     {
         if ($request->get('filter') === 'public') {
-            $collectionList = Collection::where('visibilite', true)->orderby('nom_collection', 'asc')->get();
+            if (auth()->user()->hasRole('expert')) {
+                $collectionList = Collection::where('visibilite', true)
+                    ->where('user_id', '!=', auth()->id())
+                    ->orderBy('nom_collection', 'asc')
+                    ->get();  // Voir toutes les collections publiques non authentifiées sauf celles de l'expert    
+            } else {
+                $collectionList = Collection::where('visibilite', true)
+                    ->orderBy('nom_collection', 'asc')
+                    ->get();  // Voir toutes les collections publiques (collectionneur/admin)
+            }
         } else {
-            $collectionList = Collection::where('user_id', auth()->id())->orderby('nom_collection', 'asc')->get();
+            $collectionList = Collection::where('user_id', auth()->id())
+                ->orderBy('nom_collection', 'asc')
+                ->get();  // Voir ses propres collections
         }
-
+    
         return view('collections.list', ['collectionList' => $collectionList]);
     }
+    
 
     /**
      * Show the form for creating a new resource.
@@ -29,7 +42,7 @@ class CollectionController extends Controller
     public function create()
     {
         $user = auth()->id();
-        return view('collections.create',['user' => $user,'collection' => $collection]);
+        return view('collections.create',['user' => $user]);
     }
 
     /**
@@ -57,6 +70,10 @@ class CollectionController extends Controller
      */
     public function edit(Collection $collection)
     {
+        if (Gate::denies('propre_collection', $collection)) {
+            return redirect()->route('home')->with('error', "Vous n'avez pas le droit de modifier cette collection.");
+        }
+
         $user = auth()->id();
 		return view('collections.edit', ['collection' => $collection, 'user' => $user]);
     }
@@ -66,8 +83,11 @@ class CollectionController extends Controller
      */
     public function update(CollectionRequest $request, Collection $collection)
     {
-        $request->validated();
-        $collection->update($request->input());
+        if (Gate::denies('propre_collection', $collection)) {
+            return redirect()->route('home')->with('error', "Vous n'avez pas le droit de modifier cette collection.");
+        }
+
+        $collection->update($request->validated());
         return redirect()->route('collection.index');
     }
 
@@ -76,8 +96,8 @@ class CollectionController extends Controller
      */
     public function updateVisibility(Collection $collection)
     {
-        if (auth()->id() !== $collection->user_id) {
-            abort(403);
+        if (Gate::denies('propre_collection', $collection)) {
+            return redirect()->route('home')->with('error', "Vous n'avez pas le droit de modifier la visibilité de cette collection.");
         }
 
         $collection->visibilite = !$collection->visibilite;
@@ -86,12 +106,15 @@ class CollectionController extends Controller
         return back();
     }
 
-
     /**
      * Remove the specified resource from storage.
      */
     public function destroy(Collection $collection)
     {
+        if (Gate::denies('propre_collection', $collection)) {
+            return redirect()->route('home')->with('error', "Vous n'avez pas le droit de supprimer cette collection.");
+        }
+
         foreach ($collection->objets as $objet) {
             $imagePath = storage_path('app/private/' . $objet->image);
             if (file_exists($imagePath)) {

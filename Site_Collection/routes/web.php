@@ -5,32 +5,37 @@ use App\Http\Controllers\AdminController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\CollectionController;
 use App\Http\Controllers\ObjetController;
+use App\Http\Controllers\MessageController;
+use App\Http\Controllers\ConversationController;
 
 
 Route::get('/', function () {
-    if (Auth::check()) 
-    {
-        $user = Auth::user();
+    if (Auth::check()) {
 		return view('index');
     }
 	return view('welcome');
 })->name('home');
 
-
+// afficher image
 Route::get('image/{filename}', [ObjetController::class, 'showImage'])
      ->name('image.show')
      ->middleware('auth');
 
-     
-// route pour visibiliter "en temps reel"
+// route pour visibiliter
 Route::patch('/collection/{collection}/visibility', [CollectionController::class, 'updateVisibility'])
     ->name('collection.updateVisibility')
     ->middleware('auth');
 
+// est lu message
+Route::patch('messages/{messageId}/mark-as-read', [MessageController::class, 'markAsRead'])
+    ->name('messages.markAsRead')
+    ->middleware('auth');
 
 Route::resource('admin', AdminController::class)->missing(function() { return redirect('error'); });
 Route::resource('collection', CollectionController::class)->missing(function() { return redirect('error'); });
-Route::resource('collection.objet', ObjetController::class);
+Route::resource('collection.objet', ObjetController::class)->missing(function() { return redirect('error'); });
+Route::resource('conversation', ConversationController::class)->middleware('auth')->missing(function() { return redirect('error'); });
+Route::resource('conversation.message', MessageController::class)->middleware('auth')->missing(function() { return redirect('error'); });
 
 
 Route::get('/dashboard', function () {

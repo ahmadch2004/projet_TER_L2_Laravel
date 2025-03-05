@@ -7,11 +7,13 @@
 @section('content')
     <div class="user-management">
         <h1>Liste des Collections</h1>
-        @if(request()->get('filter') === 'public')
+
+        @if(request()->get('filter') === 'public' && !auth()->user()->hasRole('expert'))
             <a href="{{ route('collection.index') }}" class="btn btn-primary">Voir mes collections</a>
-        @else
+        @elseif(!auth()->user()->hasRole('expert'))
             <a href="{{ route('collection.index', ['filter' => 'public']) }}" class="btn btn-primary">Voir toutes les collections publiques</a>
         @endif
+
 
 
         <div class="collections-container">
@@ -39,19 +41,13 @@
         <div class="popup">
             <h2 class="collection-create-title">Créer une nouvelle collection</h2>
 
-
             <x-collection_form :user="auth()->user()" :action="route('collection.store')" :return="route('collection.index')"/>
-
-
 
             <button type="button" class="collection-create-btn-secondary" id="hideForm">Annuler</button>
         </div>
     </div>
 
-
 @endsection
-
-
 @section('scripts')
     <script>
         document.addEventListener("DOMContentLoaded", function() {

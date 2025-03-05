@@ -16,9 +16,9 @@
                     </ul>
                 </div>
             @endif
-
-            <x-objet_form :collection="$collection" :action="route('collection.objet.store', $collection->id)" :return="route('collection.objet.index', $collection->id)"/>
-
+            
+            <x-objet_form :action="route('collection.objet.store', $collection->id)" :return="route('collection.objet.index', $collection->id)" 
+                          :collection="$collection"/>
         </div>
     </div>
 @endsection
