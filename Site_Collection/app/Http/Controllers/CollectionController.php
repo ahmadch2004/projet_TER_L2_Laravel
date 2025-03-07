@@ -128,4 +128,21 @@ class CollectionController extends Controller
         return redirect()->route('collection.index');
     }
 
+    public function getUserCollections($id)
+    {
+        $user = User::with('collections')->find($id);
+
+        if (!$user) {
+            return response()->json([
+                "success" => false,
+                "message" => "Utilisateur non trouvé"
+            ], 404);
+        }
+
+        return response()->json([
+            "success" => true,
+            "data" => $user->collections
+        ]);
+    }
+
 }
