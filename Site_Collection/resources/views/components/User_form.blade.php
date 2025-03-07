@@ -10,7 +10,7 @@
 
         <div class="form-group half-width">
             <label for="firstname">Prénom :</label>
-            <input type="text" id="firstname" name="f_name" value="{{ old('f_name', $user->f_name) }}" required>
+            <input type="text" id="firstname" name="f_name" value="{{ old('f_name', $user->f_name) }}">
         </div>
     </div>
 
@@ -22,18 +22,18 @@
     <div class="form-row">
         <div class="form-group half-width">
             <label for="birthdate">Date de naissance :</label>
-            <input type="date" id="birthdate" name="b_date" value="{{ old('b_date', $user->b_date) }}" required>
+            <input type="date" id="birthdate" name="b_date" value="{{ old('b_date', $user->b_date) }}">
         </div>
 
         <div class="form-group half-width">
             <label for="phone">Numéro de téléphone :</label>
-            <input type="text" id="phone" name="ph_number" value="{{ old('ph_number', $user->ph_number) }}" required>
+            <input type="text" id="phone" name="ph_number" value="{{ old('ph_number', $user->ph_number) }}">
         </div>
     </div>
 
     <div class="form-group">
         <label for="address">Adresse :</label>
-        <textarea id="address" name="address" required>{{ old('address', $user->address) }}</textarea>
+        <textarea id="address" name="address">{{ old('address', $user->address) }}</textarea>
     </div>
 
 	<!-- Role -->

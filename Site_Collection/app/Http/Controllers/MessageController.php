@@ -32,8 +32,7 @@ class MessageController extends Controller
      */
     public function store(MessageRequest $request, Conversation $conversation)
 {
-    die('store() est bien appelé');
-    dd($request->all());
+
     Message::create($request->validated());
     return redirect()->route('conversation.message.index', ['conversation' => $conversation]);
 }

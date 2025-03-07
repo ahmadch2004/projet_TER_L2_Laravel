@@ -2,6 +2,7 @@
     @csrf
     @method($method ?? 'POST')
     <input type="hidden" name="conversation_id" value="{{ $conversation->id }}">
+    <input type="hidden" name="user_id" value="{{ auth()->id() }}">    
 
     <div class="form-group">
         <label for="message">Message :</label>

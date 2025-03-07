@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Support\Facades\Auth;
 use App\Http\Requests\ConversationRequest;
 use App\Models\Conversation;
+use App\Models\User;
 use Illuminate\Http\Request;
 
 class ConversationController extends Controller
@@ -26,7 +27,8 @@ class ConversationController extends Controller
      */
     public function create()
     {
-        return view('conversations.create');
+        $userList = User::where('id', '!=', auth()->id())->orderBy('name', 'asc')->get();
+        return view('conversations.create', ['userList' => $userList]);
     }
 
     /**
@@ -35,10 +37,11 @@ class ConversationController extends Controller
     public function store(ConversationRequest $request)
     {
         $conversation = Conversation::create($request->validated());
-        $conversation->participants()->attach(auth()->id());
-
+        $conversation->participants()->attach([auth()->id(), $request->user_id]);
         return redirect()->route('conversation.index');
     }
+
+
 
     /**
      * Display the specified resource.
@@ -46,7 +49,7 @@ class ConversationController extends Controller
     public function show(Conversation  $Conversation)
     {
         $conversation = Conversation::findOrFail($id);
-        return view('conversations.show', compact('Conversation'));
+        return view('conversations.show', ['conversation' => $conversation]);
     }
 
     /**

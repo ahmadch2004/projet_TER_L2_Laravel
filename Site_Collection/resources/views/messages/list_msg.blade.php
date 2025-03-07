@@ -16,14 +16,6 @@
                 <div class="message">
                     <p><strong>{{ $message->user->name }} :</strong> {{ $message->message }}</p>
                     <p><em>{{ $message->created_at->diffForHumans() }}</em></p>
-
-                    @if(!$message->lu)
-                        <form action="{{ route('conversation.message.markAsRead', $message->id) }}" method="POST" style="display:inline;">
-                            @csrf
-                            @method('PATCH')
-                            <button type="submit" class="btn btn-primary">Marquer comme lu</button>
-                        </form>
-                    @endif
                 </div>
             @endforeach
         </ul>

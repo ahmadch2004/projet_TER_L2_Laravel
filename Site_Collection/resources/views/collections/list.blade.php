@@ -36,7 +36,7 @@
         <div class="popup">
             <h2 class="collection-create-title">Créer une nouvelle collection</h2>
 
-            <x-collection_form :user="auth()->user()" :action="route('collection.store')" :return="route('collection.index')"/>
+            <x-collection_form :action="url('collection')" :return="url('collection')" :user="auth()->user()"/>
 
             <button type="button" class="collection-create-btn-secondary" id="hideForm">Annuler</button>
         </div>
