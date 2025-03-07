@@ -13,27 +13,28 @@ class CollectionController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index(Request $request)
-    {
-        if ($request->get('filter') === 'public') {
-            if (auth()->user()->hasRole('expert')) {
-                $collectionList = Collection::where('visibilite', true)
-                    ->where('user_id', '!=', auth()->id())
-                    ->orderBy('nom_collection', 'asc')
-                    ->get();  // Voir toutes les collections publiques non authentifiées sauf celles de l'expert    
-            } else {
-                $collectionList = Collection::where('visibilite', true)
-                    ->orderBy('nom_collection', 'asc')
-                    ->get();  // Voir toutes les collections publiques (collectionneur/admin)
-            }
-        } else {
-            $collectionList = Collection::where('user_id', auth()->id())
-                ->orderBy('nom_collection', 'asc')
-                ->get();  // Voir ses propres collections
-        }
-    
-        return view('collections.list', ['collectionList' => $collectionList]);
+    public function index(Collection $collection)
+{
+    $All_Objets_auth = $collection->objets->every(function ($objet) {
+        return $objet->statut_auth == 1;
+    });
+
+    // Si la collection est visible et tous les objets sont authentifiés, et que l'utilisateur a le rôle 'expert', ne pas afficher la collection
+    if ($collection->visibilite && $All_Objets_auth && auth()->user()->hasRole('expert')) {
+        return false;
     }
+
+    // Récupérer la liste des objets de la collection, filtrer selon les conditions
+    $objetList = Objet::where('collection_id', $collection->id)
+                      ->when(auth()->user()->hasRole('expert'), function ($query) {
+                          $query->where('statut_auth', '!=', 1);  // Exclure les objets avec statut_auth 1 si l'utilisateur est expert
+                      })
+                      ->orderBy('nom_objet', 'asc')
+                      ->get();
+
+    return view('objets.list_objet', ['objetList' => $objetList, 'collection' => $collection]);
+}
+
     
 
     /**

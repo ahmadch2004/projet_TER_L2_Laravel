@@ -1,8 +1,6 @@
 @extends('template')
 
-
 @section('title', 'Gestion des Collections')
-
 
 @section('content')
     <div class="user-management">
@@ -14,8 +12,6 @@
             <a href="{{ route('collection.index', ['filter' => 'public']) }}" class="btn btn-primary">Voir toutes les collections publiques</a>
         @endif
 
-
-
         <div class="collections-container">
             @if(request()->get('filter') !== 'public')
                 <div class="collection-box add-collection" id="showForm">
@@ -23,7 +19,6 @@
                     <p>Nouvelle collection</p>
                 </div>
             @endif
-
 
             @foreach($collectionList as $collection)
                 @if($collection->visibilite || $collection->user_id == auth()->id())

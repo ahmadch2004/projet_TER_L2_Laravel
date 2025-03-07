@@ -31,6 +31,10 @@ Route::patch('messages/{messageId}/mark-as-read', [MessageController::class, 'ma
     ->name('messages.markAsRead')
     ->middleware('auth');
 
+Route::post('collection/{collection}/objet/{objet}/authentifier', [ObjetController::class, 'authentifier'])
+    ->name('collection.objet.authentifier');
+
+
 Route::resource('admin', AdminController::class)->missing(function() { return redirect('error'); });
 Route::resource('collection', CollectionController::class)->missing(function() { return redirect('error'); });
 Route::resource('collection.objet', ObjetController::class)->missing(function() { return redirect('error'); });

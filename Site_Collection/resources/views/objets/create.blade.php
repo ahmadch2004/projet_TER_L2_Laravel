@@ -17,8 +17,7 @@
                 </div>
             @endif
             
-            <x-objet_form :action="route('collection.objet.store', $collection->id)" :return="route('collection.objet.index', $collection->id)" 
-                          :collection="$collection"/>
+            <x-objet_form :action="route('collection.objet.store', $collection->id)" :return="url('collection.objet')" :collection="$collection"/>
         </div>
     </div>
 @endsection

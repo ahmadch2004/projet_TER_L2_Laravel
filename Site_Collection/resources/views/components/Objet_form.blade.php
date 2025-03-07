@@ -1,6 +1,6 @@
 <form action="{{ $action }}" method="POST" enctype="multipart/form-data">
     @csrf
-    @method($method ?? 'POST')
+    @isset($objet) @method('PUT') @endisset
 
     <input type="hidden" name="collection_id" value="{{ $collection->id }}">
 

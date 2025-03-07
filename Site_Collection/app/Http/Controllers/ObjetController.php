@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Gate;
 use App\Http\Requests\ObjetRequest;
 use Illuminate\Http\Request;
 use App\Models\Collection;
@@ -16,9 +17,16 @@ class ObjetController extends Controller
      */
     public function index(Collection $collection)
     {
-       $objetList = Objet::where('collection_id', $collection->id)->orderBy('nom_objet', 'asc')->get();
-       return view('objets.list_objet',['objetList' => $objetList,'collection' => $collection]);
+        $objetList = Objet::where('collection_id', $collection->id)->orderBy('nom_objet', 'asc')->get()
+            ->filter(function ($objet) {
+            if (auth()->user()->hasRole('expert') && $objet->statut_auth == 1) {
+                return false;
+            }
+            return true;});
+
+        return view('objets.list_objet', ['objetList' => $objetList, 'collection' => $collection]);
     }
+
 
     /**
      * Show the form for creating a new resource.
@@ -92,6 +100,21 @@ class ObjetController extends Controller
     $objet->delete();
 
     return redirect()->route('collection.objet.index', $collection->id);
+    }
+
+
+    /**
+     * Expert can authenticate an object.
+     */
+    public function authentifier(Collection $collection, Objet $objet)
+    {
+        if(Gate::denies('authentifier_objet', $objet)) {
+            return redirect()->route('home')->with('error', "Vous n'avez pas le droit d'authentifier cette objet.");
+        }
+        $objet->statut_auth = 1;
+        $objet->save();
+
+        return redirect()->route('collection.objet.index', $collection->id);
     }
     
 }
