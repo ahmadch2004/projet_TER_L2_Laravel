@@ -134,17 +134,18 @@ class CollectionController extends Controller
 
     if (!$user) {
         return response()->json([
-            "success" => false,
-            "message" => "Utilisateur non trouvé"
+            'status' => 'error',
+            'message' => 'Utilisateur non trouvé',
         ], 404);
     }
-
+    
     $collectionNames = $user->collections->pluck('nom_collection');
 
     return response()->json([
-        "success" => true,
-        "data" => $collectionNames
-    ]);
+        'status' => 'success',
+        'message' => 'Collections récupérées avec succès.',
+        'data' => $collectionNames, 
+    ], 200);
 }
 
 }
