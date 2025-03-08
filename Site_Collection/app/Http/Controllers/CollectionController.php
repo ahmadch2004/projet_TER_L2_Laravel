@@ -129,20 +129,22 @@ class CollectionController extends Controller
     }
 
     public function getUserCollections($id)
-    {
-        $user = User::with('collections')->find($id);
+{
+    $user = User::with('collections')->find($id);
 
-        if (!$user) {
-            return response()->json([
-                "success" => false,
-                "message" => "Utilisateur non trouvé"
-            ], 404);
-        }
-
+    if (!$user) {
         return response()->json([
-            "success" => true,
-            "data" => $user->collections
-        ]);
+            "success" => false,
+            "message" => "Utilisateur non trouvé"
+        ], 404);
     }
+
+    $collectionNames = $user->collections->pluck('name');
+
+    return response()->json([
+        "success" => true,
+        "data" => $collectionNames
+    ]);
+}
 
 }
