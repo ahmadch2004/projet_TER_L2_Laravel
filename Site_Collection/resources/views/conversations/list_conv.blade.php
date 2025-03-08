@@ -3,32 +3,26 @@
 @section('title', 'Mes Conversations')
 
 @section('content')
-    <h1>Mes Conversations</h1>
+    <div class="conversation-container">
+        <h1>💬 Mes Conversations</h1>
 
-    @if($conversationList->isEmpty())
-        <p>Aucune conversation trouvée.</p>
-    @else
-        <table border="1" cellpadding="10" cellspacing="0">
-            <thead>
-                <tr>
-                    <th>Nom de la conversation</th>
-                    <th>Actions</th>
-                </tr>
-            </thead>
-            <tbody>
+        @if(isset($conversationList) && $conversationList->isEmpty())
+            <p class="no-conversations">Aucune conversation trouvée.</p>
+        @else
+            <div class="conversation-grid">
                 @foreach($conversationList as $conversation)
-                    <tr>
-                        <td>{{ $conversation->nom_conv }}</td>
-                        <td>
-                            <a href="{{ route('conversation.message.index', $conversation->id) }}">Voir les messages</a>
-                        </td>
-                    </tr>
+                    <div class="conversation-card">
+                        <h2>{{ $conversation->nom_conv }}</h2>
+                        <a href="{{ route('conversation.message.index', $conversation->id) }}" class="btn-primary">
+                            📩 Voir les messages
+                        </a>
+                    </div>
                 @endforeach
-            </tbody>
-        </table>
-    @endif
+            </div>
+        @endif
 
-    <p>
-        <a href="{{ route('conversation.create') }}">Créer une nouvelle conversation</a>
-    </p>
+        <div class="create-conversation">
+            <a href="{{ route('conversation.create') }}" class="btn-create">➕ Nouvelle Conversation</a>
+        </div>
+    </div>
 @endsection

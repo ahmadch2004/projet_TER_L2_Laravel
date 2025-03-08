@@ -18,7 +18,7 @@ class MessageController extends Controller
         $messageList = Message::where('conversation_id', $conversation->id)->get();
         return view('messages.list_msg', ['messageList' => $messageList, 'conversation' => $conversation]);
     }
-        
+
     /**
      * Show the form for creating a new resource.
      */
@@ -35,6 +35,7 @@ class MessageController extends Controller
 
     Message::create($request->validated());
     return redirect()->route('conversation.message.index', ['conversation' => $conversation]);
+
 }
 
 
@@ -61,7 +62,7 @@ class MessageController extends Controller
      */
     public function update(Request $request, conversation $conversation, Message $message)
     {
-        $request->validate([ // MODIFIER 
+        $request->validate([ // MODIFIER
             'message' => 'required|string',
         ]);
 
