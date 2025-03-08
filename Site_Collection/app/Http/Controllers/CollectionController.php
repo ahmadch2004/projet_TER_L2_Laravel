@@ -127,22 +127,39 @@ class CollectionController extends Controller
 
         return redirect()->route('collection.index');
     }
-
     public function getUserCollections($id)
     {
-        $user = User::with('collections')->findOrFail($id);
+        // Essayer de récupérer l'utilisateur avec ses collections
+        $user = User::with('collections')->find($id);
 
+        // Vérifier si l'utilisateur existe
+        if (!$user) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Utilisateur non trouvé',
+            ], 404); // Retourner un code 404 si l'utilisateur n'existe pas
+        }
+
+        // Vérifier si l'utilisateur a des collections
+        if ($user->collections->isEmpty()) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Aucune collection trouvée pour cet utilisateur',
+            ], 404); // Si aucune collection n'est trouvée
+        }
         $collections = $user->collections->map(function ($collection) {
             return [
                 'id' => $collection->id,
-                'nom_collection' => $collection->nom_collection,
+                'nom_collection' => $collection->nom_collection
             ];
         });
 
+        // Retourner la réponse avec un code 200
         return response()->json([
             'status' => 'success',
             'message' => 'Collections récupérées avec succès.',
             'data' => $collections,
         ], 200);
     }
+
 }
