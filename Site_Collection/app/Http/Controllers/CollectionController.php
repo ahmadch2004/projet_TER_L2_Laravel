@@ -139,7 +139,7 @@ class CollectionController extends Controller
         ], 404);
     }
 
-    $collectionNames = $user->collections->pluck('name');
+    $collectionNames = $user->collections->pluck('nom_collection');
 
     return response()->json([
         "success" => true,
