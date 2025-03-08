@@ -14,4 +14,13 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 });
 
 Route::post('/login', [AuthController::class, 'login']);
+
 Route::get('/users/{id}/collections', [CollectionController::class, 'getUserCollections']);
+
+Route::get('/test/{id}', function (int $id ) {
+    return response()->json([
+        'status' => 'success',
+        'message' => 'Ceci est un test !',
+        'data' => $id,
+    ], 200);
+});
