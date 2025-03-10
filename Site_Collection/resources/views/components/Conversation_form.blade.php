@@ -18,7 +18,6 @@
                 </div>
             </div>
 
-            <!-- Sélection de l'utilisateur -->
             <div class="input-group">
                 <label for="user_id" class="form-label">Choisir un utilisateur :</label>
                 <select id="user_id" name="user_id" required>
