@@ -129,13 +129,8 @@ class CollectionController extends Controller
     }
     public function getUserCollections(int $id)
     {
-        //dd("ID utilisateur: " . $id);
-        
-
         $user = User::findOrFail($id);
-        // Débogage : Afficher l'utilisateur récupéré
-        dd($user); 
-
+        
         // Vérifier si l'utilisateur a des collections
         if ($user->collections->isEmpty()) {
             return response()->json([
