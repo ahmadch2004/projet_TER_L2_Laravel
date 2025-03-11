@@ -129,35 +129,38 @@ class CollectionController extends Controller
     }
     public function getUserCollections(int $id)
     {
-        //dd("ID utilisateur: " . $id);
-        
-
         $user = User::findOrFail($id);
-        // Débogage : Afficher l'utilisateur récupéré
-        dd($user); 
 
         // Vérifier si l'utilisateur a des collections
         if ($user->collections->isEmpty()) {
             return response()->json([
                 'status' => 'error',
                 'message' => 'Aucune collection trouvée pour cet utilisateur',
-            ], 404); // Si aucune collection n'est trouvée
+            ], 404);
         }
 
-        // Mapper les collections
+        // Mapper les collections et objets
         $collections = $user->collections->map(function ($collection) {
             return [
                 'id' => $collection->id,
-                'nom_collection' => $collection->nom_collection
+                'nom_collection' => $collection->nom_collection,
+                'objets' => $collection->objets->map(function ($objet) {
+                    return [
+                        'id' => $objet->id,
+                        'nom_objet' => $objet->nom_objet,
+                        'image_url' => url('images/' . $objet->image) // Génération de l'URL complète
+                    ];
+                })
             ];
         });
 
-        // Retourner la réponse avec un code 200
+        // Retourner les données au format JSON
         return response()->json([
             'status' => 'success',
             'message' => 'Collections récupérées avec succès.',
             'data' => $collections,
         ], 200);
     }
+
 
 }
