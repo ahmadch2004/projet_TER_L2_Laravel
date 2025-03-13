@@ -116,5 +116,29 @@ class ObjetController extends Controller
 
         return redirect()->route('collection.objet.index', $collection->id);
     }
-    
+    public function createFromApi(Request $request, int $id)
+    {
+        $validatedData = $request->validate([
+            'nom_objet' => 'required|string|max:255',
+            'description_objet' => 'nullable|string',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048', 
+        ]);
+
+        $collection = Collection::findOrFail($id);
+        $validatedData['collection_id'] = $collection->id;
+
+        if ($request->hasFile('image')) {
+            $image = $request->file('image');
+            $filename = uniqid() . '.' . $image->getClientOriginalExtension();
+            $validatedData['image'] = $image->storeAs('images', $filename, 'private');
+        }
+
+        $objet = Objet::create($validatedData);
+
+        return response()->json([
+            'message' => 'Objet créé avec succès',
+            'objet' => $objet
+        ], 201);
+    }
+
 }
