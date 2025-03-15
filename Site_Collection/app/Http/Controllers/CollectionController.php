@@ -127,17 +127,18 @@ class CollectionController extends Controller
 
         return redirect()->route('collection.index');
     }
+
     public function getUserCollections(int $id)
     {
         $user = User::findOrFail($id);
-
+    
         if ($user->collections->isEmpty()) {
             return response()->json([
                 'status' => 'error',
                 'message' => 'Aucune collection trouvée pour cet utilisateur',
             ], 404);
         }
-
+    
         $collections = $user->collections->map(function ($collection) {
             return [
                 'id' => $collection->id,
@@ -146,27 +147,37 @@ class CollectionController extends Controller
                     return [
                         'id' => $objet->id,
                         'nom_objet' => $objet->nom_objet,
-                        'image_base64' => $this->getBase64Image($objet->image) // Conversion en Base64
+                        'image_base64' => $this->getBase64Image($objet->image_url)
                     ];
                 })
             ];
         });
-
+    
         return response()->json([
             'status' => 'success',
             'message' => 'Collections récupérées avec succès.',
             'data' => $collections,
         ], 200);
     }
+    
     private function getBase64Image($imagePath)
     {
-        $fullPath = public_path('images/' . $imagePath); // Récupère le chemin absolu
-        if (!file_exists($fullPath)) {
-            return null; 
+        if (!$imagePath) {
+            return null;
         }
+    
+        $fullPath = storage_path('app/private/' . $imagePath);
+    
+        if (!file_exists($fullPath) || !is_readable($fullPath)) {
+            return null;
+        }
+    
         $imageData = file_get_contents($fullPath);
-        return 'data:image/jpeg;base64,' . base64_encode($imageData);
+        $mimeType = mime_content_type($fullPath);
+    
+        return 'data:' . $mimeType . ';base64,' . base64_encode($imageData);
     }
+    
 
 
 }
