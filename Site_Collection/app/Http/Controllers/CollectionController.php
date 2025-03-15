@@ -131,7 +131,6 @@ class CollectionController extends Controller
     {
         $user = User::findOrFail($id);
 
-        // Vérifier si l'utilisateur a des collections
         if ($user->collections->isEmpty()) {
             return response()->json([
                 'status' => 'error',
@@ -139,7 +138,6 @@ class CollectionController extends Controller
             ], 404);
         }
 
-        // Mapper les collections et objets
         $collections = $user->collections->map(function ($collection) {
             return [
                 'id' => $collection->id,
@@ -148,7 +146,7 @@ class CollectionController extends Controller
                     return [
                         'id' => $objet->id,
                         'nom_objet' => $objet->nom_objet,
-                        'image_url' => url('images/' . $objet->image) // Génération de l'URL complète
+                        'image_base64' => $this->getBase64Image($objet->image) // Conversion en Base64
                     ];
                 })
             ];
