@@ -154,12 +154,20 @@ class CollectionController extends Controller
             ];
         });
 
-        // Retourner les données au format JSON
         return response()->json([
             'status' => 'success',
             'message' => 'Collections récupérées avec succès.',
             'data' => $collections,
         ], 200);
+    }
+    private function getBase64Image($imagePath)
+    {
+        $fullPath = public_path('images/' . $imagePath); // Récupère le chemin absolu
+        if (!file_exists($fullPath)) {
+            return null; 
+        }
+        $imageData = file_get_contents($fullPath);
+        return 'data:image/jpeg;base64,' . base64_encode($imageData);
     }
 
 
