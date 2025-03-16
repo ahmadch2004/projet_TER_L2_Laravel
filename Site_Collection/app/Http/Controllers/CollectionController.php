@@ -147,6 +147,7 @@ class CollectionController extends Controller
                     return [
                         'id' => $objet->id,
                         'nom_objet' => $objet->nom_objet,
+                        'description_objet' => $objet->description_objet,
                         'image_base64' => $this->getBase64Image($objet->image)
                     ];
                 })
