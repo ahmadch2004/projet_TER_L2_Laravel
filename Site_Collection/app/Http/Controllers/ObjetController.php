@@ -116,6 +116,7 @@ class ObjetController extends Controller
 
         return redirect()->route('collection.objet.index', $collection->id);
     }
+    
     public function createFromApi(Request $request, int $id)
     {
         $validatedData = $request->validate([

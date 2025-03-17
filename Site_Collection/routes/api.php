@@ -19,11 +19,4 @@ Route::post('/login', [AuthController::class, 'login']);
 
 Route::get('/user/{id}/collections', [CollectionController::class, 'getUserCollections']);
 Route::post('/collections/{id}/objet', [ObjetController::class, 'createFromApi']);
-
-Route::get('/test/{id}', function (int $id ) {
-    return response()->json([
-        'status' => 'success',
-        'message' => 'Ceci est un test !',
-        'data' => $id,
-    ], 200);
-});
+Route::post('/create/collection/user/{id}', [CollectionController::class, 'createFromApp']);

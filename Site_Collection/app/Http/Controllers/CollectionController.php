@@ -178,6 +178,30 @@ class CollectionController extends Controller
     
         return 'data:' . $mimeType . ';base64,' . base64_encode($imageData);
     }
+    public function createFromApp(Request $request, int $id)
+    {
+        // Vérifier si l'utilisateur existe
+        $user = User::findOrFail($id);
+
+        $request->validate([
+            'nom' => 'required|string|max:255',
+            'prive' => 'required|boolean',
+        ]);
+
+        // Création de la collection
+        $collection = Collection::create([
+            'user_id' => $id,
+            'nom_collection' => $request->nom,
+            'visibilite' => !$request->prive, // true si public, false si privé
+        ]);
+
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Collection créée avec succès',
+            'data' => $collection
+        ], 201);
+    }
+
     
 
 
