@@ -23,6 +23,9 @@
         <div class="message-form">
             <x-message_form :action="route('conversation.message.store', $conversation->id)" :conversation="$conversation"/>
         </div>
+        <div class="create-conversation">
+            <a href="{{ route('troc.create', $conversation->id) }}">Créer un troc</a>
+        </div>
     </div>
 @endsection
 

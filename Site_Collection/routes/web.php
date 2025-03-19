@@ -4,6 +4,7 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\AdminController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\CollectionController;
+use App\Http\Controllers\TrocController;
 use App\Http\Controllers\ObjetController;
 use App\Http\Controllers\MessageController;
 use App\Http\Controllers\ConversationController;
@@ -26,14 +27,12 @@ Route::patch('/collection/{collection}/visibility', [CollectionController::class
     ->name('collection.updateVisibility')
     ->middleware('auth');
 
-// est lu message
-Route::patch('messages/{messageId}/mark-as-read', [MessageController::class, 'markAsRead'])
-    ->name('messages.markAsRead')
-    ->middleware('auth');
-
 Route::post('collection/{collection}/objet/{objet}/authentifier', [ObjetController::class, 'authentifier'])
     ->name('collection.objet.authentifier');
 
+//pour le troc 
+Route::get('conversation/{conversation}/troc/create', [TrocController::class, 'create'])->name('troc.create');
+Route::post('conversation/{conversation}/troc/store', [TrocController::class, 'store'])->name('troc.store');
 
 Route::resource('admin', AdminController::class)->missing(function() { return redirect('error'); });
 Route::resource('collection', CollectionController::class)->missing(function() { return redirect('error'); });

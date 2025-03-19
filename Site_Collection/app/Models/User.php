@@ -59,16 +59,6 @@ class User extends Authenticatable
         return $this->hasMany(Collection::class, 'user_id');
     }
 
-    public function avisDonnes()
-	{
-		return $this->hasMany(Avis::class, 'user_id');
-	}
-
-	public function avisRecus()
-	{
-		return $this->hasMany(Avis::class, 'cible_id');
-	}	
-
     public function objets()
     {
         return $this->hasMany(Objet::class, 'user_id');
@@ -93,20 +83,6 @@ class User extends Authenticatable
     {
         return $this->hasMany(Message::class, 'user_id');
     }
-	
-	function amis()
-	{
-		return $this->belongsToMany(User::class, 'amis', 'user_id', 'ami_id')
-					->withPivot('statut')
-					->withTimestamps();
-	}
-
-	public function demandesAmis()
-	{
-		return $this->belongsToMany(User::class, 'amis', 'ami_id', 'user_id')
-					->withPivot('statut')
-					->withTimestamps();
-	}
 	
 	public function getFormattedPhoneNumber()
 	{

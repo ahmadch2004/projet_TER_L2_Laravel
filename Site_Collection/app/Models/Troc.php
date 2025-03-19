@@ -32,6 +32,6 @@ class Troc extends Model
 
     public function objets(): BelongsToMany
     {
-        return $this->belongsToMany(Objet::class, 'objet_troc', 'id_troc', 'id_objet');
+        return $this->belongsToMany(Objet::class, 'objet_troc', 'troc_id', 'objet_id');
     }
 }

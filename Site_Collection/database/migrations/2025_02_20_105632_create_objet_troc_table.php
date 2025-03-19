@@ -12,9 +12,9 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('objet_troc', function (Blueprint $table) {
-            $table->primary(['objet_id', 'troc_id']);			
-			$table->foreignId('objet_id')->constrained('objets');
-            $table->foreignId('troc_id')->constrained('trocs');
+            $table->primary(['objet_id', 'troc_id']);
+            $table->foreignId('objet_id')->constrained('objets')->onDelete('cascade');
+            $table->foreignId('troc_id')->constrained('trocs')->onDelete('cascade');
             $table->timestamps();
         });
     }
