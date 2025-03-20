@@ -20,3 +20,6 @@ Route::post('/login', [AuthController::class, 'login']);
 Route::get('/user/{id}/collections', [CollectionController::class, 'getUserCollections']);
 Route::post('/collections/{id}/objet', [ObjetController::class, 'createFromApi']);
 Route::post('/create/collection/user/{id}', [CollectionController::class, 'createFromApp']);
+Route::post('/create/collection', [CollectionController::class, 'store'])->middleware('auth:sanctum');
+
+
