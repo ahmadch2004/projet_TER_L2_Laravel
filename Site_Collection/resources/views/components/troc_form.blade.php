@@ -1,71 +1,42 @@
-<form action="{{ $action }}" method="POST" class="conversation-form">
+@props([
+    'action',
+    'receveurId',
+    'conversation',
+    'objetsProposeur' => [],
+    'objetsReceveur' => [],
+    'collection_id_proposeur' => null,
+    'collection_id_receveur' => null,
+])
+
+<form id="trocForm" action="{{ route('troc.store', $conversation) }}" method="POST">
     @csrf
-    
-    <!-- Collection du proposeur -->
-    <label for="collection_id_proposeur">Collection du Proposeur</label>
-    <select name="collection_id_proposeur" id="collection_id_proposeur">
-        @foreach ($collectionsProposeur as $collection)
-            <option value="{{ $collection->nom_collection }}">
-                {{ $collection->nom_collection }}
-            </option>
-        @endforeach
-    </select>
 
-    <!-- Objets du proposeur -->
-    <label for="objets_a_proposer">Objets à proposer</label>
-    <select name="objets_a_proposer[]" id="objets_a_proposer" multiple>
-        <!-- Les objets seront chargés ici -->
-    </select>
+    <input type="hidden" name="conversation_id" value="{{ $conversation->id }}">
+    <input type="hidden" name="proposeur_id" value="{{ auth()->user()->id }}">
+    <input type="hidden" name="receveur_id" value="{{ $receveurId }}">
+    <input type="hidden" name="collection_id_proposeur" value="{{ $collection_id_proposeur }}">
+    <input type="hidden" name="collection_id_receveur" value="{{ $collection_id_receveur }}">
+    @php
+    $collection_proposeur = App\Models\Collection::where('id', $collection_id_proposeur)->where('user_id', auth()->user()->id)->first();
+    $receveur = App\Models\User::find($receveurId);
+    $collection_receveur = App\Models\Collection::where('id', $collection_id_receveur)->where('user_id', $receveur->id)->first();
+    @endphp
 
-    <!-- Collection du receveur -->
-    <label for="collection_id_receveur">Collection du Receveur</label>
-    <select name="collection_id_receveur" id="collection_id_receveur" onchange="loadObjetsReceveur(this.value)">
-        @foreach ($collectionsReceveur as $collection)
-            <option value="{{ $collection->nom_collection }}">
-                {{ $collection->nom_collection }}
-            </option>
-        @endforeach
-    </select>
+    <h3>Objets de la collection : {{ $collection_proposeur->nom_collection }}</h3>
+    @foreach ($objetsProposeur as $objet)
+        <label>
+            <input type="checkbox" name="objets_proposeur[]" value="{{ $objet->id }}">
+            {{ $objet->nom_objet }}
+        </label><br>
+    @endforeach
 
-    <!-- Objets du receveur -->
-    <label for="objets_receveur">Objets du receveur</label>
-    <select name="objets_receveur[]" id="objets_receveur" multiple>
-        <!-- Les objets seront chargés ici -->
-    </select>
+    <h3>Objets de {{$receveur->name}}, de la collection : {{ $collection_receveur->nom_collection }}</h3>
+    @foreach ($objetsReceveur as $objet)
+        <label>
+            <input type="checkbox" name="objets_receveur[]" value="{{ $objet->id }}">
+            {{ $objet->nom_objet }}
+        </label><br>
+    @endforeach
 
     <button type="submit">Proposer l'échange</button>
 </form>
-
-<script>
-    // Charger les objets de la collection du proposeur
-    function loadObjetsProposeur(collectionId) {
-        fetch(`/api/objets/${collectionId}`)
-            .then(response => response.json())
-            .then(data => {
-                const objetsSelect = document.getElementById('objets_a_proposer');
-                objetsSelect.innerHTML = ''; // Effacer les objets existants
-                data.objets.forEach(objet => {
-                    const option = document.createElement('option');
-                    option.value = objet.id;
-                    option.textContent = objet.nom_objet;
-                    objetsSelect.appendChild(option);
-                });
-            });
-    }
-
-    // Charger les objets de la collection du receveur
-    function loadObjetsReceveur(collectionId) {
-        fetch(`/api/objets/${collectionId}`)
-            .then(response => response.json())
-            .then(data => {
-                const objetsSelect = document.getElementById('objets_receveur');
-                objetsSelect.innerHTML = ''; // Effacer les objets existants
-                data.objets.forEach(objet => {
-                    const option = document.createElement('option');
-                    option.value = objet.id;
-                    option.textContent = objet.nom_objet;
-                    objetsSelect.appendChild(option);
-                });
-            });
-    }
-</script>

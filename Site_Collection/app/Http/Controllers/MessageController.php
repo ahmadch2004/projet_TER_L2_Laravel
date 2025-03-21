@@ -24,7 +24,7 @@ class MessageController extends Controller
      */
     public function create(Conversation $conversation)
     {
-        return view('messages.create', ['conversation' => $conversation]);
+        //
     }
 
     /**
@@ -71,7 +71,7 @@ class MessageController extends Controller
             'message' => $request->message,
         ]);
 
-        return redirect()->route('messages.index', $conversation);
+        return redirect()->route('conversation.message.index', $conversation);
     }
 
     /**
@@ -82,7 +82,7 @@ class MessageController extends Controller
         $message = Message::findOrFail($message);
         $message->delete();
 
-        return redirect()->route('messages.index', $conversation);
+        return redirect()->route('conversation.message.index', $conversation);
     }
 
     public function markAsRead(Message $message)

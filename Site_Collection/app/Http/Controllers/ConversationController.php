@@ -48,8 +48,7 @@ class ConversationController extends Controller
      */
     public function show(Conversation  $Conversation)
     {
-        $conversation = Conversation::findOrFail($id);
-        return view('conversations.show', ['conversation' => $conversation]);
+        //
     }
 
     /**

@@ -22,21 +22,20 @@ class TrocRequest extends FormRequest
     public function rules()
     {
         return [
-            'objets_a_proposer' => 'required|array', // Les objets que l'utilisateur A veut échanger
-            'objets_a_proposer.*' => 'exists:objets,id',  // Assurer que les objets existent dans la base de données
-            'objets_receveur' => 'required|array', // Les objets que l'utilisateur B veut échanger
-            'objets_receveur.*' => 'exists:objets,id',  // Assurer que les objets existent dans la base de données
-            'conversation_id' => 'required|exists:conversations,id', // L'ID de la conversation
-            'collection_id_proposeur' => 'required|exists:collections,id',  // ID de la collection de l'utilisateur A
-            'collection_id_receveur' => 'required|exists:collections,id',  // ID de la collection de l'utilisateur B
-            'receveur_id' => 'required|exists:users,id', // L'utilisateur B auquel l'échange est destiné
+            'conversation_id' => 'required|exists:conversations,id',
+            'proposeur_id' => 'required|exists:users,id',
+            'receveur_id' => 'required|exists:users,id',
+            'collection_id_proposeur' => 'required|exists:collections,id',
+            'collection_id_receveur' => 'required|exists:collections,id',
+            'objets_proposeur' => 'required|array',
+            'objets_receveur' => 'required|array',
         ];
     }
 
     public function attributes()
     {
         return [
-            'objets_a_proposer' => 'objets proposés par vous',
+            'objets_proposeur' => 'objets proposés par vous',
             'objets_receveur' => 'objets proposés par l\'utilisateur B',
             'conversation_id' => 'ID de la conversation',
             'collection_id_proposeur' => 'ID de votre collection',

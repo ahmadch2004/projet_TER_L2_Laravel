@@ -33,6 +33,8 @@ Route::post('collection/{collection}/objet/{objet}/authentifier', [ObjetControll
 //pour le troc 
 Route::get('conversation/{conversation}/troc/create', [TrocController::class, 'create'])->name('troc.create');
 Route::post('conversation/{conversation}/troc/store', [TrocController::class, 'store'])->name('troc.store');
+Route::post('conversation/{conversation}/troc/selectCollections', [TrocController::class, 'selectCollections'])->name('troc.selectCollections');
+
 
 Route::resource('admin', AdminController::class)->missing(function() { return redirect('error'); });
 Route::resource('collection', CollectionController::class)->missing(function() { return redirect('error'); });
