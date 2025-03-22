@@ -15,6 +15,8 @@ return new class extends Migration
             $table->id();
             $table->foreignId('proposeur_id')->constrained('users');
             $table->foreignId('receveur_id')->constrained('users');
+            $table->unsignedBigInteger('collection_id_proposeur');
+            $table->unsignedBigInteger('collection_id_receveur');
             $table->enum('statut', ['en attente', 'accepté', 'refusé', 'modifié'])->default('en attente');
 			$table->date('troc_date');
             $table->timestamps();

@@ -16,8 +16,6 @@ return new class extends Migration
             $table->foreignId('user_id')->constrained('users');
             $table->foreignId('conversation_id')->constrained('conversations');
             $table->text('message');
-            $table->boolean('lu')->default(false);
-            // $table->timestamp('envoye_a')->useCurrent();
             $table->timestamps();
         });
     }

@@ -15,7 +15,7 @@
                             <strong>{{ $message->user->name }}</strong>
                             <span class="message-time">{{ $message->created_at->diffForHumans() }}</span>
                         </div>
-                        <p class="message-text">{{ $message->message }}</p>
+                        <p class="message-text">{!! $message->message !!}   </p>
                     </div>
                 @endforeach
             @endif
@@ -24,7 +24,7 @@
             <x-message_form :action="route('conversation.message.store', $conversation->id)" :conversation="$conversation"/>
         </div>
         <div class="create-conversation">
-            <a href="{{ route('troc.create', $conversation->id) }}">Créer un troc</a>
+            <a href="{{ route('conversation.troc.create', $conversation->id) }}">Créer un troc</a>
         </div>
     </div>
 @endsection

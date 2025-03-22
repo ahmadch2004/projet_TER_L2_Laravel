@@ -31,9 +31,8 @@ Route::post('collection/{collection}/objet/{objet}/authentifier', [ObjetControll
     ->name('collection.objet.authentifier');
 
 //pour le troc 
-Route::get('conversation/{conversation}/troc/create', [TrocController::class, 'create'])->name('troc.create');
-Route::post('conversation/{conversation}/troc/store', [TrocController::class, 'store'])->name('troc.store');
-Route::post('conversation/{conversation}/troc/selectCollections', [TrocController::class, 'selectCollections'])->name('troc.selectCollections');
+Route::post('conversation/{conversation}/troc/selectCollections', [TrocController::class, 'selectCollections'])->name('conversation.troc.selectCollections_create');
+Route::patch('conversation/{conversation}/troc/{troc}/selectCollections', [TrocController::class, 'selectCollections'])->name('conversation.troc.selectCollections');
 
 
 Route::resource('admin', AdminController::class)->missing(function() { return redirect('error'); });
@@ -41,6 +40,7 @@ Route::resource('collection', CollectionController::class)->missing(function() {
 Route::resource('collection.objet', ObjetController::class)->missing(function() { return redirect('error'); });
 Route::resource('conversation', ConversationController::class)->middleware('auth')->missing(function() { return redirect('error'); });
 Route::resource('conversation.message', MessageController::class)->middleware('auth')->missing(function() { return redirect('error'); });
+Route::resource('conversation.troc', TrocController::class)->missing(function() { return redirect('error'); });
 
 
 Route::get('/dashboard', function () {

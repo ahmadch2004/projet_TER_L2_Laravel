@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\TrocRequest;
 use App\Models\Troc;
 use App\Models\Objet;
+use App\Models\Message;
 use App\Models\Conversation;
 use App\Models\Collection;
 use Illuminate\Http\Request;
@@ -12,7 +13,15 @@ use Illuminate\Http\Request;
 class TrocController extends Controller
 {
     /**
-     * Afficher le formulaire pour proposer un échange (Sélection des collections).
+     * Display a listing of the resource.
+     */
+    public function index()
+    {
+        //
+    }
+
+    /**
+     * Show the form for creating a new resource.
      */
     public function create(Request $request, Conversation $conversation)
     {
@@ -26,13 +35,134 @@ class TrocController extends Controller
             'collectionsProposeur' => $collectionsProposeur,
             'collectionsReceveur' => $collectionsReceveur,
             'receveurId' => $receveur->id,
+            'proposeurId' => $proposeur->id,
         ]);
     }
 
     /**
-     * Valider la sélection des collections et afficher le formulaire pour choisir les objets.
+     * Store a newly created resource in storage.
      */
-    public function selectCollections(Request $request, Conversation $conversation)
+    public function store(TrocRequest $request, Conversation $conversation)
+    {
+        $validatedData = $request->validated();
+        $validatedData['troc_date'] = now();
+     
+        $troc = Troc::create($validatedData);
+        $troc->objets()->attach($validatedData['objets_proposeur']);
+        $troc->objets()->attach($validatedData['objets_receveur']);
+     
+        Message::create([
+            'conversation_id' => $conversation->id,
+            'user_id' => auth()->id(),
+            'message' => "Un troc a été proposé ! <a href='".route('conversation.troc.show', ['conversation' => $conversation->id, 'troc' => $troc])."'>Cliquer ici pour voir la proposition</a>",
+        ]);
+
+        return redirect()->route('conversation.message.index', $conversation);
+    }
+
+    /**
+     * Display the specified resource.
+     */
+    public function show(Conversation $conversation, Troc $troc)
+    {
+        $collectionProposeur = $troc->Proposeur->collections()->find($troc->collection_id_proposeur);
+        $collectionReceveur = $troc->Receveur->collections()->find($troc->collection_id_receveur);
+
+        return view('trocs.show', ['troc' => $troc, 'collectionProposeur' => $collectionProposeur,'conversation' => $conversation,
+            'collectionReceveur' => $collectionReceveur,
+        ]);
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     */
+    public function edit(Conversation $conversation,Troc $troc)
+    {
+        $receveurId = $troc->receveur_id;
+        $proposeurId = $troc->proposeur_id;
+        $collectionsProposeur = Collection::where('user_id', $proposeurId)->get();
+        $collectionsReceveur = Collection::where('user_id', $receveurId)->get();
+
+        return view('trocs.edit', ['conversation' => $conversation, 'troc' => $troc,
+            'collectionsProposeur' => $collectionsProposeur,
+            'collectionsReceveur' => $collectionsReceveur,
+            'receveurId' => $receveurId,
+            'proposeurId' => $proposeurId,
+        ]);
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(Conversation $conversation, Request $request, Troc $troc)
+    {
+        if ($request->action === 'accept') {
+            $troc->statut = 'accepté';
+
+            $collection_id_proposeur = $troc->collection_id_proposeur;
+            $collection_id_receveur = $troc->collection_id_receveur;
+
+        
+            $objetsProposeur = $troc->objetsProposeur;
+            $objetsReceveur = $troc->objetsReceveur; 
+        
+            foreach ($objetsProposeur as $objet) {
+                $objet->collection_id = $collection_id_receveur;
+                $objet->save();
+            }
+     
+            foreach ($objetsReceveur as $objet) {
+                $objet->collection_id = $collection_id_proposeur;
+                $objet->save();
+            }
+        
+        } elseif ($request->action === 'decline') {     
+            $troc->statut = 'refusé';
+        } else {
+
+            $tempProposeurId = $troc->proposeur_id;
+            $troc->proposeur_id = $troc->receveur_id;
+            $troc->receveur_id = $tempProposeurId;
+
+            $troc->objetsProposeur()->detach();
+            $troc->objetsReceveur()->detach();
+            $validatedData = $request->validate([
+                'objets_proposeur' => 'required|array',
+                'objets_receveur' => 'required|array',
+            ]);
+
+            $troc->objetsProposeur()->attach($validatedData['objets_proposeur']);
+            $troc->objetsReceveur()->attach($validatedData['objets_receveur']); 
+
+        }
+
+        $troc->save();
+        $messageContent = '';
+
+        if ($request->action === 'accept' || $request->action === 'decline') {
+            $messageContent = "Le troc a été {$troc->statut}.";
+        } else {
+            $messageContent = " Une modification a été proposée ! <a href='".route('conversation.troc.show', ['conversation' => $conversation->id, 'troc' => $troc])."'>Voir les changements</a>";
+        }
+
+        Message::create([
+            'conversation_id' => $conversation->id,
+            'user_id' => auth()->id(),
+            'message' => $messageContent,
+        ]);
+
+        return redirect()->route('conversation.message.index', $conversation);
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy(string $id)
+    {
+        //
+    }
+
+    public function selectCollections(Request $request, Conversation $conversation, Troc $troc)
     {
         $validated = $request->validate([
             'collection_id_proposeur' => 'required|exists:collections,id',
@@ -48,49 +178,14 @@ class TrocController extends Controller
 
         return view('trocs.select_objects', [
             'conversation' => $conversation,
+            'troc' => $troc,
             'objetsProposeur' => $objetsProposeur,
             'objetsReceveur' => $objetsReceveur,
             'collection_id_proposeur' => $validated['collection_id_proposeur'],
             'collection_id_receveur' => $validated['collection_id_receveur'],
             'receveurId' => $receveur->id,
+            'proposeurId' => $proposeur->id,
         ]);
-        
+
     }
-    
-
-
-    /**
-     * Proposer un échange entre utilisateurs.
-     */
-    public function store(TrocRequest $request, Conversation $conversation)
-    {
-        $validatedData = $request->validated();
-        $validatedData['troc_date'] = now();
-     
-        $troc = Troc::create($validatedData);
-     
-        $objetsProposeur = $request->objets_proposeur;
-        $objetsReceveur = $request->objets_receveur;
-        $collection_id_proposeur = $request->collection_id_proposeur;
-        $collection_id_receveur = $request->collection_id_receveur;
-     
-        foreach ($objetsProposeur as $objetId) {
-            $objet = Objet::find($objetId);
-            if ($objet) {
-                $objet->collection_id = $collection_id_receveur;
-                $objet->save();
-            }
-        }
-     
-        foreach ($objetsReceveur as $objetId) {
-            $objet = Objet::find($objetId);
-            if ($objet) {
-                $objet->collection_id = $collection_id_proposeur;
-                $objet->save();
-            }
-        }
-
-        return redirect()->route('conversation.message.index', $conversation);
-    }
-
 }

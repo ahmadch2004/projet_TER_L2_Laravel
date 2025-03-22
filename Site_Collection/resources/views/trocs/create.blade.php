@@ -4,8 +4,8 @@
 
 @section('content')
     <div class="troc-container">
-        <!-- Formulaire de sélection des collections -->
-        <x-selec_collection_form :action="route('troc.selectCollections', $conversation)" :receveurId="$receveurId" 
+        <x-selec_collection_form :action="route('conversation.troc.selectCollections_create', $conversation)" :receveurId="$receveurId" 
+            :proposeurId="$proposeurId"
             :conversation="$conversation"
             :collectionsProposeur="$collectionsProposeur" 
             :collectionsReceveur="$collectionsReceveur"/>

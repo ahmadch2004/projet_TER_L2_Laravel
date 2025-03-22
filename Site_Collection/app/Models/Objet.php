@@ -30,4 +30,6 @@ class Objet extends Model
 		return $this->belongsTo(Collection::class);
 	}
 
+    
+
 }
