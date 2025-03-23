@@ -219,6 +219,11 @@ class CollectionController extends Controller
                 unlink($imagePath);
             }
         }
+
+        $collection->objets()->delete();
+        $collection->delete();
+
+        return response()->json(['message' => 'Collection supprimée avec succès'], 200);
     }
 
 }
