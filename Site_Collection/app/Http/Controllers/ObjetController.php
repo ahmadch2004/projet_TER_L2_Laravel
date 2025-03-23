@@ -154,6 +154,7 @@ class ObjetController extends Controller
         if($objet->image && Storage::disk('private')->exists($objets->image)){
             Storage::disk('private')->delete($objet->image);
         }
+        $objet->collection_id = null;
 
         $objet->delete();
 
