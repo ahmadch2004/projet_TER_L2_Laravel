@@ -202,25 +202,23 @@ class CollectionController extends Controller
         ], 201);
     }
     public function destroyFromApp($id)
-{
-    $collection = Collection::find($id);
+    {
+        $collection = Collection::find($id);
 
-    if (!$collection) {
-        return response()->json(['message' => 'Collection non trouvée'], 404);
-    }
+        if (!$collection) {
+            return response()->json(['message' => 'Collection non trouvée'], 404);
+        }
 
-    if (Gate::denies('propre_collection', $collection)) {
-        return response()->json(['error' => "Vous n'avez pas le droit de supprimer cette collection."], 403);
-    }
+        if (Gate::denies('propre_collection', $collection)) {
+            return response()->json(['error' => "Vous n'avez pas le droit de supprimer cette collection."], 403);
+        }
 
-    foreach ($collection->objets as $objet) {
-        $imagePath = storage_path('app/private/' . $objet->image);
-        if (file_exists($imagePath)) {
-            unlink($imagePath);
+        foreach ($collection->objets as $objet) {
+            $imagePath = storage_path('app/private/' . $objet->image);
+            if (file_exists($imagePath)) {
+                unlink($imagePath);
+            }
         }
     }
-
-    
-
 
 }
