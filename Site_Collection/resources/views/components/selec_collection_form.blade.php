@@ -1,4 +1,4 @@
-<form action="{{ $action }}" method="POST">
+<form action="{{ $action }}" method="POST" class="troc-selection-form">
     @csrf
     @method(isset($troc) ? 'PATCH' : 'POST')
 
@@ -6,30 +6,37 @@
     <input type="hidden" name="proposeur_id" value="{{ $proposeurId }}">
     <input type="hidden" name="receveur_id" value="{{ $receveurId }}">
 
-    <h3>Sélectionner les collections</h3>
+    <div class="form-section">
+        <label for="collection_id_proposeur" class="form-label">
+            📁 Collection du Proposeur
+        </label>
+        <select name="collection_id_proposeur" id="collection_id_proposeur" class="form-select" required>
+            <option value="">-- Sélectionner une collection --</option>
+            @foreach ($collectionsProposeur as $collection)
+                <option value="{{ $collection->id }}"
+                    {{ isset($troc) && $troc->collection_id_proposeur == $collection->id ? 'selected' : '' }}>
+                    {{ $collection->nom_collection }}
+                </option>
+            @endforeach
+        </select>
+    </div>
 
-    <label for="collection_id_proposeur">Collection du Proposeur</label>
-    <select name="collection_id_proposeur" id="collection_id_proposeur">
-        <option value="">Sélectionner une collection</option>
-        @foreach ($collectionsProposeur as $collection)
-            <option value="{{ $collection->id }}" 
-                {{ isset($troc) && $troc->collection_id_proposeur == $collection->id ? 'selected' : '' }}>
-                {{ $collection->nom_collection }}
-            </option>
-        @endforeach
-    </select>
-
-    <label for="collection_id_receveur">Collection du Receveur</label>
-    <select name="collection_id_receveur" id="collection_id_receveur">
-        <option value="">Sélectionner une collection</option>
+    <div class="form-section">
+        <label for="collection_id_receveur" class="form-label">
+            📂 Collection du Receveur
+        </label>
+        <select name="collection_id_receveur" id="collection_id_receveur" class="form-select" required>
+            <option value="">-- Sélectionner une collection --</option>
             @foreach ($collectionsReceveur as $collection)
-                <option value="{{ $collection->id }}" 
+                <option value="{{ $collection->id }}"
                     {{ isset($troc) && $troc->collection_id_receveur == $collection->id ? 'selected' : '' }}>
                     {{ $collection->nom_collection }}
                 </option>
             @endforeach
-    </select>
-    
-    <button type="submit">Sélectionner les collections et continuer</button>
+        </select>
+    </div>
+
+    <div class="popup-buttons">
+        <button type="submit" class="btn btn-primary">✅ Valider les collections</button>
+    </div>
 </form>
-        
