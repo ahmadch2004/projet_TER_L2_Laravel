@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\TrocRequest;
+use App\Http\Requests\SelectRequest;
 use App\Models\Troc;
 use App\Models\Objet;
 use App\Models\Message;
@@ -23,7 +24,7 @@ class TrocController extends Controller
     /**
      * Show the form for creating a new resource.
      */
-    public function create(Request $request, Conversation $conversation)
+    public function create(Conversation $conversation)
     {
         $proposeur = auth()->user();
         $receveur = $conversation->participants->where('id', '!=', $proposeur->id)->first();
@@ -46,6 +47,7 @@ class TrocController extends Controller
     {
         $validatedData = $request->validated();
         $validatedData['troc_date'] = now();
+
      
         $troc = Troc::create($validatedData);
         $troc->objets()->attach($validatedData['objets_proposeur']);
@@ -126,10 +128,13 @@ class TrocController extends Controller
             $validatedData = $request->validate([
                 'objets_proposeur' => 'required|array',
                 'objets_receveur' => 'required|array',
+                'collection_id_proposeur' => 'required',
+                'collection_id_receveur' => 'required',
             ]);
-
             $troc->objetsProposeur()->attach($validatedData['objets_proposeur']);
             $troc->objetsReceveur()->attach($validatedData['objets_receveur']); 
+            $troc->collection_id_proposeur =$validatedData['collection_id_proposeur']; 
+            $troc->collection_id_receveur = $validatedData['collection_id_receveur']; 
 
         }
 
@@ -139,7 +144,7 @@ class TrocController extends Controller
         if ($request->action === 'accept' || $request->action === 'decline') {
             $messageContent = "Le troc a été {$troc->statut}.";
         } else {
-            $messageContent = " Une modification a été proposée ! <a href='".route('conversation.troc.show', ['conversation' => $conversation->id, 'troc' => $troc])."'>Voir les changements</a>";
+            $messageContent = " Une modification a été proposée ! <a href='".route('conversation.troc.show', ['conversation' => $conversation->id, 'troc' => $troc])."'>Cliquer ici pour voir les changements</a>";
         }
 
         Message::create([
@@ -159,14 +164,9 @@ class TrocController extends Controller
         //
     }
 
-    public function selectCollections(Request $request, Conversation $conversation, Troc $troc)
+    public function selectCollections(SelectRequest $request, Conversation $conversation, Troc $troc)
     {
-        $validated = $request->validate([
-            'collection_id_proposeur' => 'required|exists:collections,id',
-            'collection_id_receveur' => 'required|exists:collections,id',
-            'conversation_id' => 'required|exists:conversations,id',
-        ]);
-    
+        $validated = $request->validated();
         $proposeur = auth()->user();
         $receveur = $conversation->participants->where('id', '!=', $proposeur->id)->first();
         $objetsProposeur = Objet::where('collection_id', $validated['collection_id_proposeur'])->get();

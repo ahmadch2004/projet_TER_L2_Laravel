@@ -10,6 +10,16 @@
     'collection_id_receveur' => null,
 ])
 
+@if ($errors->any())
+    <div class="alert alert-danger">
+        <ul>
+            @foreach ($errors->all() as $error)
+                <li>{{ $error }}</li>
+            @endforeach
+        </ul>
+    </div>
+@endif
+
 <form action="{{ $action }}" method="POST" class="troc-form">
     @csrf
     @method(isset($troc) ? 'PATCH' : 'POST')
@@ -19,7 +29,6 @@
     <input type="hidden" name="receveur_id" value="{{ $receveurId }}">
     <input type="hidden" name="collection_id_proposeur" value="{{ $collection_id_proposeur }}">
     <input type="hidden" name="collection_id_receveur" value="{{ $collection_id_receveur }}">
-
     @php
         $proposeur = App\Models\User::find($proposeurId);
         $receveur = App\Models\User::find($receveurId);
@@ -34,7 +43,7 @@
             <div class="troc-object-list">
                 @foreach ($objetsProposeur as $objet)
                     <label class="object-card">
-                        <input type="checkbox" name="objets_proposeur[]" value="{{ $objet->id }}"
+                        <input type="checkbox" name="objets_proposeur[]" id="objets_proposeur" value="{{ $objet->id }}"
                             {{ isset($troc) && in_array($objet->id, $troc->objetsProposeur->pluck('id')->toArray()) ? 'checked' : '' }}>
                         <img src="{{ route('image.show', ['filename' => basename($objet->image)]) }}" alt="{{ $objet->nom_objet }}">
                         <span>{{ $objet->nom_objet }}</span>
@@ -49,7 +58,7 @@
             <div class="troc-object-list">
                 @foreach ($objetsReceveur as $objet)
                     <label class="object-card">
-                        <input type="checkbox" name="objets_receveur[]" value="{{ $objet->id }}"
+                        <input type="checkbox" name="objets_receveur[]" id="objets_receveur" value="{{ $objet->id }}"
                             {{ isset($troc) && in_array($objet->id, $troc->objetsReceveur->pluck('id')->toArray()) ? 'checked' : '' }}>
                         <img src="{{ route('image.show', ['filename' => basename($objet->image)]) }}" alt="{{ $objet->nom_objet }}">
                         <span>{{ $objet->nom_objet }}</span>

@@ -37,7 +37,6 @@ class MessageController extends Controller
 
     }
 
-
     /**
      * Display the specified resource.
      */
