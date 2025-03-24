@@ -15,7 +15,6 @@ class Conversation extends Model
         'nom_conv',
     ];
 
-
     public function participants(): BelongsToMany
     {
         return $this->belongsToMany(User::class, 'user_conversation', 'conversation_id', 'user_id');

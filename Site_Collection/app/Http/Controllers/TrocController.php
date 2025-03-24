@@ -101,8 +101,6 @@ class TrocController extends Controller
 
             $collection_id_proposeur = $troc->collection_id_proposeur;
             $collection_id_receveur = $troc->collection_id_receveur;
-
-        
             $objetsProposeur = $troc->objetsProposeur;
             $objetsReceveur = $troc->objetsReceveur; 
         
@@ -123,7 +121,6 @@ class TrocController extends Controller
             $tempProposeurId = $troc->proposeur_id;
             $troc->proposeur_id = $troc->receveur_id;
             $troc->receveur_id = $tempProposeurId;
-
             $troc->objetsProposeur()->detach();
             $troc->objetsReceveur()->detach();
             $validatedData = $request->validate([
@@ -172,7 +169,6 @@ class TrocController extends Controller
     
         $proposeur = auth()->user();
         $receveur = $conversation->participants->where('id', '!=', $proposeur->id)->first();
-    
         $objetsProposeur = Objet::where('collection_id', $validated['collection_id_proposeur'])->get();
         $objetsReceveur = Objet::where('collection_id', $validated['collection_id_receveur'])->get();
 
@@ -186,6 +182,5 @@ class TrocController extends Controller
             'receveurId' => $receveur->id,
             'proposeurId' => $proposeur->id,
         ]);
-
     }
 }

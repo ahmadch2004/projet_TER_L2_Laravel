@@ -86,8 +86,7 @@ class User extends Authenticatable
 	
 	public function getFormattedPhoneNumber()
 	{
-    // Exemple de formatage simple
-		return preg_replace('/(\d{2})(?=\d)/', '$1 ', $this->ph_number); // Ajoute des espaces tous les 2 chiffres
+		return preg_replace('/(\d{2})(?=\d)/', '$1 ', $this->ph_number);
 	}
 
 }

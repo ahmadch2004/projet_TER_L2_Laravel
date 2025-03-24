@@ -9,7 +9,6 @@ use App\Http\Controllers\ObjetController;
 use App\Http\Controllers\MessageController;
 use App\Http\Controllers\ConversationController;
 
-
 Route::get('/', function () {
     if (Auth::check()) {
 		return view('index');

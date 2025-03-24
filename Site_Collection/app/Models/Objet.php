@@ -15,13 +15,11 @@ class Objet extends Model
         'description_objet',
         'image',
         'statut_auth',
-        'unicite',
         'collection_id',
     ];
 
     protected $attributes = [
         'statut_auth' => 0,
-        'unicite' => 0,
     ];
 
 

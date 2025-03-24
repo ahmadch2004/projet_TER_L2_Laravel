@@ -20,16 +20,16 @@ class CollectionController extends Controller
                 $collectionList = Collection::where('visibilite', true)
                     ->where('user_id', '!=', auth()->id())
                     ->orderBy('nom_collection', 'asc')
-                    ->get();  // Voir toutes les collections publiques non authentifiées sauf celles de l'expert    
+                    ->get();  
             } else {
                 $collectionList = Collection::where('visibilite', true)
                     ->orderBy('nom_collection', 'asc')
-                    ->get();  // Voir toutes les collections publiques (collectionneur/admin)
+                    ->get();
             }
         } else {
             $collectionList = Collection::where('user_id', auth()->id())
                 ->orderBy('nom_collection', 'asc')
-                ->get();  // Voir ses propres collections
+                ->get();
         }
     
         return view('collections.list', ['collectionList' => $collectionList]);
@@ -178,9 +178,9 @@ class CollectionController extends Controller
     
         return 'data:' . $mimeType . ';base64,' . base64_encode($imageData);
     }
+    
     public function createFromApp(Request $request, int $id)
     {
-        // Vérifier si l'utilisateur existe
         $user = User::findOrFail($id);
 
         $request->validate([
@@ -188,11 +188,10 @@ class CollectionController extends Controller
             'prive' => 'required|boolean',
         ]);
 
-        // Création de la collection
         $collection = Collection::create([
             'user_id' => $id,
             'nom_collection' => $request->nom,
-            'visibilite' => !$request->prive, // true si public, false si privé
+            'visibilite' => !$request->prive,
         ]);
 
         return response()->json([
@@ -200,30 +199,6 @@ class CollectionController extends Controller
             'message' => 'Collection créée avec succès',
             'data' => $collection
         ], 201);
-    }
-    public function destroyFromApp($id)
-    {
-        $collection = Collection::find($id);
-
-        if (!$collection) {
-            return response()->json(['message' => 'Collection non trouvée'], 404);
-        }
-
-        if (Gate::denies('propre_collection', $collection)) {
-            return response()->json(['error' => "Vous n'avez pas le droit de supprimer cette collection."], 403);
-        }
-
-        foreach ($collection->objets as $objet) {
-            $imagePath = storage_path('app/private/' . $objet->image);
-            if (file_exists($imagePath)) {
-                unlink($imagePath);
-            }
-        }
-
-        $collection->objets()->delete();
-        $collection->delete();
-
-        return response()->json(['message' => 'Collection supprimée avec succès'], 200);
     }
 
 }

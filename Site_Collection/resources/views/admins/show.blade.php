@@ -64,14 +64,6 @@
                         @endif
                     </p>
                 </div>
-
-				<!-- indice de confiance -->
-				@if (!empty($admin->ind_conf))
-                    <div class="mb-3">
-                        <h5>indice de confiance :</h5>
-                        <p>{{ $admin->ind_conf }}</p>
-                    </div>
-                @endif
             </div>
             <div class="card-footer">
                 <a href="{{ url('/admin') }}" class="btn btn-primary">

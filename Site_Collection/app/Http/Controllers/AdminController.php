@@ -67,12 +67,6 @@ class AdminController extends Controller
 		$request->validated();
 		$admin->update($request->input());
         $admin->syncRoles([$request->role]);;
-
-        // History::create([
-            // 'user_id' => auth()->id(),
-            // 'action' => "Modification d'un utilisateur",
-            // 'details' => "Utilisateur : '{$admin->name}'.",
-        // ]);
         
         return redirect()->route('admin.index', ['admin' => $admin]); 
     }
@@ -85,11 +79,6 @@ class AdminController extends Controller
 		if(Gate::denies('delete', $admin)) {
           return redirect()->route('home')->with('error', "Vous n'avez pas le droit de supprimer cet utilisateur.");
         }
-        // History::create([
-            // 'user_id' => auth()->id(),
-            // 'action' => "Suppression d'un utilisateur",
-            // 'details' => "Utilisateur : '{$admin->name}'.",
-        // ]);
 
         $admin->delete();
 

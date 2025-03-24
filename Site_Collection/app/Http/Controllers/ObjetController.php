@@ -141,6 +141,7 @@ class ObjetController extends Controller
             'objet' => $objet
         ], 201);
     }
+    
     public function destroyFromApp(int $id)
     {
         $objet = Objet::find($id);

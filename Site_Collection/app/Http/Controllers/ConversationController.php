@@ -38,6 +38,7 @@ class ConversationController extends Controller
     {
         $conversation = Conversation::create($request->validated());
         $conversation->participants()->attach([auth()->id(), $request->user_id]);
+        
         return redirect()->route('conversation.index');
     }
 

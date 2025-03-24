@@ -31,12 +31,11 @@ class MessageController extends Controller
      * Store a newly created resource in storage.
      */
     public function store(MessageRequest $request, Conversation $conversation)
-{
+    {
+        Message::create($request->validated());
+        return redirect()->route('conversation.message.index', ['conversation' => $conversation]);
 
-    Message::create($request->validated());
-    return redirect()->route('conversation.message.index', ['conversation' => $conversation]);
-
-}
+    }
 
 
     /**
@@ -62,14 +61,9 @@ class MessageController extends Controller
      */
     public function update(Request $request, conversation $conversation, Message $message)
     {
-        $request->validate([ // MODIFIER
-            'message' => 'required|string',
-        ]);
-
+        $request->validate(['message' => 'required|string']);
         $message = Message::findOrFail($message);
-        $message->update([
-            'message' => $request->message,
-        ]);
+        $message->update(['message' => $request->message,]);
 
         return redirect()->route('conversation.message.index', $conversation);
     }
