@@ -3,6 +3,12 @@
 @section('title', 'Messages')
 
 @section('content')
+    @php
+        $proposeur = auth()->user();
+        $receveur = $conversation->participants->where('id', '!=', $proposeur->id)->first();
+        $collectionsProposeur = $proposeur->collections;
+        $collectionsReceveur = $receveur->collections;
+    @endphp
     <div class="messages-container">
         <h1>💬 Conversation : {{ $conversation->nom_conv }}</h1>
 
@@ -26,17 +32,12 @@
             <x-message_form :action="route('conversation.message.store', $conversation->id)" :conversation="$conversation"/>
         </div>
 
-        <div class="create-conversation">
-            <button class="btn btn-primary open-modal" data-target="popup-selec-collections">Créer un troc</button>
-        </div>
+        @if(!$proposeur->hasRole('expert') && !$receveur->hasRole('expert'))
+            <div class="create-conversation">
+                <button class="btn btn-primary open-modal" data-target="popup-selec-collections">Créer un troc</button>
+            </div>
+        @endif
     </div>
-
-    @php
-        $proposeur = auth()->user();
-        $receveur = $conversation->participants->where('id', '!=', $proposeur->id)->first();
-        $collectionsProposeur = $proposeur->collections;
-        $collectionsReceveur = $receveur->collections;
-    @endphp
 
         <!-- POPUP Sélection des collections -->
     <div class="popup-overlay" id="popup-selec-collections" style="display: none;">
