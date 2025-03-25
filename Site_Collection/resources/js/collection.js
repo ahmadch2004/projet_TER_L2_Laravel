@@ -3,7 +3,6 @@
 document.addEventListener("DOMContentLoaded", function() {
     console.log("JavaScript chargé !");
 
-    //  formulaire pop-up (Création)
     const showFormBtn = document.getElementById("showForm");
     const hideFormBtn = document.getElementById("hideForm");
     const formPopup = document.getElementById("collectionForm");
@@ -21,7 +20,6 @@ document.addEventListener("DOMContentLoaded", function() {
     }
 
 
-    //  pop-ups  modification
     document.querySelectorAll(".open-modal").forEach(button => {
         button.addEventListener("click", function() {
             let targetId = this.getAttribute("data-target");

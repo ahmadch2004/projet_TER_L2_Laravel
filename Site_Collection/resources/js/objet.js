@@ -1,7 +1,7 @@
 document.addEventListener("DOMContentLoaded", function() {
     console.log("✅ objets.js chargé correctement !");
 
-    // Gestion du menu ⋮
+
     document.querySelectorAll(".menu-button").forEach(button => {
         button.addEventListener("click", function(event) {
             event.stopPropagation();
@@ -17,7 +17,7 @@ document.addEventListener("DOMContentLoaded", function() {
         });
     });
 
-    // Gestion des pop-ups (Voir & Modifier)
+
     document.querySelectorAll(".open-modal").forEach(button => {
         button.addEventListener("click", function(event) {
             event.stopPropagation();

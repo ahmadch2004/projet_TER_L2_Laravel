@@ -1,7 +1,7 @@
 document.addEventListener("DOMContentLoaded", function () {
     console.log("✅ messages.js chargé correctement !");
 
-    // Fonction pour auto-scroll vers le bas des messages
+
     function scrollToBottom() {
         const messagesList = document.getElementById("messages-list");
         if (messagesList) {
@@ -16,7 +16,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     scrollToBottom();
 
-    // 📩 Envoi de message en AJAX
+
     form.addEventListener("submit", function (e) {
         e.preventDefault();
 
@@ -58,7 +58,6 @@ document.addEventListener("DOMContentLoaded", function () {
             .catch(error => console.error("❌ Erreur AJAX:", error));
     });
 
-    // 🔁 Gestion des popups pour le Troc (collections & objets)
     console.log("📦 JS des popups Troc activé");
 
     document.querySelectorAll(".open-modal").forEach(button => {
