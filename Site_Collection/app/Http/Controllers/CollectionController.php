@@ -200,5 +200,28 @@ class CollectionController extends Controller
             'data' => $collection
         ], 201);
     }
+    public function destroyFromApp(int $id)
+    {
+        $collection = Collection::findOrFail($id);
+
+        if (Gate::denies('propre_collection', $collection)) {
+            return response()->json([
+                'message' => "Vous n'avez pas le droit de supprimer cette collection."
+            ], 403);
+        }
+
+        foreach ($collection->objets as $objet) {
+            if ($objet->image && Storage::disk('private')->exists('images/' . $objet->image)) {
+                Storage::disk('private')->delete('images/' . $objet->image);
+            }
+            $objet->delete();
+        }
+
+        $collection->delete();
+
+        return response()->json([
+            'message' => 'Collection supprimée avec succès'
+        ], 200);
+    }
 
 }

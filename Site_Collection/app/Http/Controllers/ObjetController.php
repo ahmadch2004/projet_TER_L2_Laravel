@@ -146,19 +146,16 @@ class ObjetController extends Controller
     {
         $objet = Objet::find($id);
 
-        if($objet){
+        if(!$objet){
             return response()->json([
                 'message' => 'Objet non trouvé'
             ], 404);
         }
 
-        if($objet->image && Storage::disk('private')->exists($objets->image)){
+        if($objet->image && Storage::disk('private')->exists($objet->image)){
             Storage::disk('private')->delete($objet->image);
         }
-        $objet->collection_id = null;
-
         $objet->delete();
-
         return response()->json([
             'message' => 'Objet supprimé avec succès'
         ], 200);
