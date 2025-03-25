@@ -141,24 +141,4 @@ class ObjetController extends Controller
             'objet' => $objet
         ], 201);
     }
-    
-    public function destroyFromApp(int $id)
-    {
-        $objet = Objet::find($id);
-
-        if(!$objet){
-            return response()->json([
-                'message' => 'Objet non trouvé'
-            ], 404);
-        }
-
-        if($objet->image && Storage::disk('private')->exists($objet->image)){
-            Storage::disk('private')->delete($objet->image);
-        }
-        $objet->delete();
-        return response()->json([
-            'message' => 'Objet supprimé avec succès'
-        ], 200);
-    }
-
 }
