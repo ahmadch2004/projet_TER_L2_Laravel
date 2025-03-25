@@ -13,6 +13,7 @@
                 @foreach($conversationList as $conversation)
                     <div class="conversation-card">
                         <h2>{{ $conversation->nom_conv }}</h2>
+                        <h4>utilisateur : {{ $conversation->participants->where('id', '!=', auth()->id())->first()->name ?? 'Utilisateur inconnu' }}</h4>
                         <a href="{{ route('conversation.message.index', $conversation->id) }}" class="btn-primary">
                             📩 Voir les messages
                         </a>
