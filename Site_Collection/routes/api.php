@@ -21,4 +21,4 @@ Route::get('/user/{id}/collections', [CollectionController::class, 'getUserColle
 Route::post('/collections/{id}/objet', [ObjetController::class, 'createFromApi']);
 Route::post('/create/collection/user/{id}', [CollectionController::class, 'createFromApp']);
 Route::middleware('auth:sanctum')->delete('/collections/{id}', [CollectionController::class, 'destroy']);
-Route::middleware('auth:sanctum')->delete('/objets/{id}', [ObjetController::class, 'destroyFromApp']);
+Route::middleware('auth:sanctum')->delete('/objets/{id}', [ObjetController::class, 'destroy']);
