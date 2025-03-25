@@ -53,6 +53,7 @@
                                         Non authentifié
                                     @endif
                                 </strong></p>
+                            <p><strong>Propriétaire : </strong>{{$collection->utilisateur->name}}</p>
                         </div>
 
                         <div class="popup-image-container">
@@ -64,7 +65,7 @@
                     @if(auth()->id() != $collection->user_id)
                     <form action="{{ route('conversation.store') }}" method="POST">
                         @csrf
-                        <input type="hidden" id="user_id" name="user_id" value="{{ $collection->user_id }}">  
+                        <input type="hidden" id="user_id" name="user_id" value="{{ $collection->user_id }}">
                         <input type="hidden" id="nom_conv" name="nom_conv" value="information sur {{$objet->nom_objet }}">
                         <button type="submit" class="btn btn-primary">Contacter</button>
                     </form>
