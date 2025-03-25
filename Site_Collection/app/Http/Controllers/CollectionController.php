@@ -211,8 +211,12 @@ class CollectionController extends Controller
         }
 
         foreach ($collection->objets as $objet) {
-            if ($objet->image && Storage::disk('private')->exists('images/' . $objet->image)) {
-                Storage::disk('private')->delete('images/' . $objet->image);
+            if ($objet->image) {
+                $imagePath = storage_path('app/private/images/' . $objet->image);
+                
+                if (file_exists($imagePath)) {
+                    unlink($imagePath);
+                }
             }
             $objet->delete();
         }
