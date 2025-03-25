@@ -9,14 +9,11 @@
                 <h4 class="mb-0">Détails de l'utilisateur</h4>
             </div>
             <div class="card-body">
-
-				<!-- Nom -->
                 <div class="mb-3">
                     <h5>Nom :</h5>
                     <p>{{ $admin->name }}</p>
                 </div>
 
-				<!-- Prénom -->
 				@if (!empty($admin->f_name))
                     <div class="mb-3">
                         <h5>Prénom :</h5>
@@ -24,13 +21,11 @@
                     </div>
                 @endif
 
-				<!-- Email -->
                 <div class="mb-3">
                     <h5>Email :</h5>
                     <p>{{ $admin->email }}</p>
                 </div>
 
-				<!-- date de naissance -->
 				@if (!empty($admin->b_date))
                     <div class="mb-3">
                         <h5>Date de naissance :</h5>
@@ -38,7 +33,6 @@
                     </div>
                 @endif
 
-				<!-- numéro de téléphone -->
 				@if (!empty($admin->ph_number))
                     <div class="mb-3">
                         <h5>numéro de téléphone :</h5>

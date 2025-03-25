@@ -14,7 +14,6 @@
     <div class="exchange-container">
         <h2 class="text-center">💱 Proposition d'échange</h2>
 
-
         <div class="exchange-section">
             <h3>Collection "{{$collectionProposeur->nom_collection}}" de "{{$proposeur->name}}"</h3>
             <div class="object-list">

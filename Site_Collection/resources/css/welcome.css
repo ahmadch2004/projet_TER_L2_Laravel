@@ -5,10 +5,6 @@
     margin-right: 20px;
 }
 
-
-/* general */
-
-
 html, body {
     height: 100%;
     margin: 0;
@@ -31,7 +27,6 @@ a {
     text-decoration: none;
 }
 
-/* Navigation */
 header {
     background-color: #ffffff;
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
@@ -70,7 +65,7 @@ header .btn {
     font-size: 14px;
 }
 
-/* Hero  */
+
 .hero {
     background-color: #1e2a38;
     color: white;
@@ -123,7 +118,6 @@ header .btn {
     color: white;
 }
 
-/* Features  */
 .features {
     background-color: #f4f7fa;
     padding: 60px 20px;
@@ -167,7 +161,7 @@ header .btn {
     padding: 20px;
 }
 
-/* Footer */
+
 footer {
     background-color: #1e2a38;
     color: white;
@@ -186,7 +180,7 @@ footer a:hover {
     text-decoration: underline;
 }
 
-/* tableau */
+
 .user-management {
     display: flex;
     flex-direction: column;
@@ -265,7 +259,7 @@ table tr:last-child td:last-child {
     border-bottom-right-radius: 10px;
 }
 
-/*  boutons d'action dans le tableau */
+
 table .btn {
     padding: 8px 12px;
     font-size: 0.9rem;
@@ -351,7 +345,6 @@ table .btn-danger:hover {
     background-color: #c82333;
 }
 
-/* page show */
 .user-details {
     max-width: 600px;
     margin: 0 auto;
@@ -429,7 +422,6 @@ table .btn-danger:hover {
     background-color: #32bbe0;
 }
 
-/* Styles  page d'erreur */
 .error-container {
     display: flex;
     justify-content: center;
@@ -476,7 +468,7 @@ table .btn-danger:hover {
     background-color: #028b96;
 }
 
-/* Formulaires - Amélioration des champs */
+
 .form-group {
     display: flex;
     flex-direction: column;
@@ -501,7 +493,7 @@ textarea {
     width: 100%;
     padding: 12px;
     border: 2px solid #ccc !important;
-    border-radius: 8px !important; /* Force l'arrondi */
+    border-radius: 8px !important;
     font-size: 1rem;
     background-color: white;
     transition: border-color 0.3s ease, box-shadow 0.3s ease;
@@ -553,7 +545,6 @@ select {
     width: 48%;
 }
 
-/* Collection */
 
 .collections-container {
     display: flex;
@@ -616,9 +607,6 @@ select {
     margin-bottom: 30px;
 }
 
-/* Formulaire ajout objet mais chelou */
-
-
 .collection-create-container {
     display: flex;
     justify-content: center;
@@ -677,7 +665,7 @@ select {
     color: white;
 }
 
-/* pour l'affichage d'objet */
+
 .collection-title {
     text-align: center;
     font-size: 28px;
@@ -758,7 +746,6 @@ select {
 }
 
 
-/* pop up nouvelle collection */
 
 .popup-overlay {
     display: none;
@@ -771,15 +758,6 @@ select {
     justify-content: center;
     align-items: center;
     z-index: 1000;
-}
-
-
-.popup {
-    background: white;
-    padding: 20px;
-    border-radius: 10px;
-    width: 350px;
-    text-align: center;
 }
 
 
@@ -812,7 +790,6 @@ select {
     color: white;
 }
 
-/* objet coté petit point */
 
 .menu-container {
     position: absolute;
@@ -822,7 +799,6 @@ select {
 }
 
 
-/* Style du bouton ⋮ */
 .menu-button {
     border: none;
     border-radius: 50%;
@@ -981,7 +957,6 @@ select {
 }
 
 
-/* conversation */
 
 .conversation-container {
     max-width: 800px;
@@ -1173,7 +1148,7 @@ h1 {
     background: #c82333;
 }
 
-/*message*/
+
 .messages-container {
     max-width: 700px;
     margin: auto;
@@ -1257,8 +1232,6 @@ h1 {
 .btn-send:hover {
     background: #0056b3;
 }
-
-/* TROOOC */
 
 .troc-form {
     display: flex;
@@ -1377,7 +1350,7 @@ select {
     margin-bottom: 0.5rem;
 }
 
-/* tt $ */
+
 .exchange-container {
     padding: 2rem;
     background-color: #f9f9f9;
@@ -1438,7 +1411,6 @@ select {
     transition: background-color 0.2s ease;
 }
 
-/* Couleurs spécifiques */
 .btn-success {
     background-color: #1d4ed8;
     color: white;
@@ -1470,7 +1442,7 @@ select {
     font-size: 1.2rem;
 }
 
-/* edit */
+
 
 .troc-edit-container {
     padding: 2rem;
