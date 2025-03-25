@@ -32,10 +32,27 @@ class MessageController extends Controller
      */
     public function store(MessageRequest $request, Conversation $conversation)
     {
-        Message::create($request->validated());
-        return redirect()->route('conversation.message.index', ['conversation' => $conversation]);
+        $message = Message::create($request->validated());
+        $user = auth()->user();
 
+        if ($request->wantsJson()) {
+            return response()->json([
+                'success' => true,
+                'message' => [
+                    'id' => $message->id,
+                    'user_name' => $user->name,
+                    'created_at' => $message->created_at->diffForHumans(),
+                    'content' => $message->message,
+                    'is_owner' => true,
+                ]
+            ]);
+        }
+
+        return redirect()->route('conversation.message.index', ['conversation' => $conversation]);
     }
+
+
+
 
     /**
      * Display the specified resource.

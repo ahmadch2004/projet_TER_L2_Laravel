@@ -1,8 +1,7 @@
 @extends('template')
 
 @section('content')
-<div class="container">
-    <h2>Proposer un échange</h2>
+<div>
     @if (!isset($troc) || !$troc->exists)
         <x-troc_form :action="route('conversation.troc.store', $conversation)" :receveurId="$receveurId" :conversation="$conversation"
                 :proposeurId="$proposeurId"

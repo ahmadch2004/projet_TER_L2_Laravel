@@ -2,6 +2,10 @@
     @csrf
     @method(isset($troc) ? 'PATCH' : 'POST')
 
+    <h2 style="text-align: center; font-weight: bold; margin-bottom: 1rem;">
+        🗂️ Sélectionner les collections
+    </h2>
+
     <input type="hidden" name="conversation_id" value="{{ $conversation->id }}">
     <input type="hidden" name="proposeur_id" value="{{ $proposeurId }}">
     <input type="hidden" name="receveur_id" value="{{ $receveurId }}">
@@ -36,7 +40,8 @@
         </select>
     </div>
 
-    <div class="popup-buttons">
-        <button type="submit" class="btn btn-primary">✅ Valider les collections</button>
+    <div class="collection-buttons">
+        <button type="submit" class="btn btn-validate">✅ Valider les collections</button>
+        <button type="button" class="btn btn-cancel close-modal">Annuler</button>
     </div>
 </form>

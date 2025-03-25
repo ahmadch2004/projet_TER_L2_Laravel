@@ -46,7 +46,7 @@
                     @csrf
                     @method('PUT')
                     <button type="submit" name="action" value="accept" class="btn btn-success">✅ Accepter</button>
-                    <button type="submit" name="action" value="decline" class="btn btn-danger">❌ Refuser</button>
+                    <button type="submit" name="action" value="decline" class="btn btn-danger">🙅‍♂️ Refuser</button>
                 </form>
                 <a href="{{ route('conversation.troc.edit', [$conversation, $troc]) }}" class="btn btn-primary">📝 Modifier</a>
             @elseif($troc->proposeur_id == auth()->id() && $troc->statut !== 'accepté')

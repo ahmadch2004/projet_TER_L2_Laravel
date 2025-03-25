@@ -29,12 +29,18 @@
     <input type="hidden" name="receveur_id" value="{{ $receveurId }}">
     <input type="hidden" name="collection_id_proposeur" value="{{ $collection_id_proposeur }}">
     <input type="hidden" name="collection_id_receveur" value="{{ $collection_id_receveur }}">
+
     @php
         $proposeur = App\Models\User::find($proposeurId);
         $receveur = App\Models\User::find($receveurId);
         $collectionProposeur = App\Models\Collection::find($collection_id_proposeur);
         $collectionReceveur = App\Models\Collection::find($collection_id_receveur);
     @endphp
+
+        <!-- TITRE CENTRÉ EN GROS -->
+    <div class="text-center mb-4">
+        <h2 style="font-size: 2rem; font-weight: bold;">🤝 Proposer un échange</h2>
+    </div>
 
     <div class="troc-columns">
         <!-- Colonne Proposeur -->
