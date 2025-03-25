@@ -17,10 +17,12 @@
         <select name="collection_id_proposeur" id="collection_id_proposeur" class="form-select" required>
             <option value="">-- Sélectionner une collection --</option>
             @foreach ($collectionsProposeur as $collection)
-                <option value="{{ $collection->id }}"
-                    {{ isset($troc) && $troc->collection_id_proposeur == $collection->id ? 'selected' : '' }}>
-                    {{ $collection->nom_collection }}
-                </option>
+                @if($collection->visibilite)
+                    <option value="{{ $collection->id }}"
+                        {{ isset($troc) && $troc->collection_id_proposeur == $collection->id ? 'selected' : '' }}>
+                        {{ $collection->nom_collection }}
+                    </option>
+                @endif
             @endforeach
         </select>
     </div>
@@ -32,10 +34,12 @@
         <select name="collection_id_receveur" id="collection_id_receveur" class="form-select" required>
             <option value="">-- Sélectionner une collection --</option>
             @foreach ($collectionsReceveur as $collection)
-                <option value="{{ $collection->id }}"
-                    {{ isset($troc) && $troc->collection_id_receveur == $collection->id ? 'selected' : '' }}>
-                    {{ $collection->nom_collection }}
-                </option>
+                @if($collection->visibilite)
+                    <option value="{{ $collection->id }}"
+                        {{ isset($troc) && $troc->collection_id_receveur == $collection->id ? 'selected' : '' }}>
+                        {{ $collection->nom_collection }}
+                    </option>
+                @endif
             @endforeach
         </select>
     </div>
